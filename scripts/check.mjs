@@ -48,7 +48,7 @@ for (const f of html) {
   for (const m of text.matchAll(/href="#([^"]+)"/g)) {
     if (!text.includes(`id="${m[1]}"`)) errors.push(`${rel}: no element with id ${m[1]}`);
   }
-  const size = Buffer.byteLength(text) + css;
+  const size = Buffer.byteLength(text) + (text.includes('/assets/css/site.css') ? css : 0);   // (the CSS is inlined since 4 Dec)
   if (size > 64 * 1024) errors.push(`${rel}: HTML + CSS is ${size} bytes, over 64 KB`);
   for (const m of text.matchAll(/[\w.+-]+@[\w-]+\.[\w.]+/g)) {
     if (m[0].replace(/\.$/, '') !== SITE_EMAIL) errors.push(`${rel}: an email address other than the contact address: ${m[0]}`);

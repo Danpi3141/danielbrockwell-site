@@ -82,7 +82,20 @@ const byStatusThenNewest = (a, b) =>
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
   eleventyConfig.addPassthroughCopy({ 'src/downloads': 'downloads' });
-  eleventyConfig.addPassthroughCopy({ 'src/_headers': '_headers', 'src/_redirects': '_redirects' });
+  eleventyConfig.addPassthroughCopy({ 'src/_redirects': '_redirects' });
+  // The stylesheet goes into every page's <head> (no request to wait for before the first paint:
+  // the header and its links show with the first bytes of the page). The content security policy
+  // allows exactly that style block by its hash: src/_headers has a placeholder, written out here.
+  const siteCss = () => {
+    const text = fs.readFileSync(path.join(SRC, 'assets/css/site.css'), 'utf8');
+    return { text, hash: crypto.createHash('sha256').update(text, 'utf8').digest('base64') };
+  };
+  eleventyConfig.addGlobalData('siteCss', siteCss);
+  eleventyConfig.on('eleventy.after', ({ dir }) => {
+    const headers = fs.readFileSync(path.join(SRC, '_headers'), 'utf8');
+    if (!headers.includes("'sha256-STYLE_HASH'")) throw new Error("src/_headers: no 'sha256-STYLE_HASH' in its style-src");
+    fs.writeFileSync(path.join(dir.output, '_headers'), headers.replace("'sha256-STYLE_HASH'", `'sha256-${siteCss().hash}'`));
+  });
   eleventyConfig.ignores.add('src/downloads/**');
   // HTML pages without the templates' indentation (it counts against each page's 64 KB);
   // <pre>, <textarea>, <script> and <style> are left as they are

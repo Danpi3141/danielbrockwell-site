@@ -16,7 +16,7 @@
 {% if page.url %}<meta property="og:url" content="{{ site.url }}{{ page.url }}">{% endif %}
 <meta property="og:image" content="{{ site.url }}/assets/img/share.png">
 <meta name="color-scheme" content="light dark">
-<link rel="stylesheet" href="/assets/css/site.css">
+<style>{{ siteCss.text | safe }}</style>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}: new and updated" href="/feed.xml">
 {% if not noindex %}{% jsonLd %}{% endif %}
