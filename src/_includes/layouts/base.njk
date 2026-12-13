@@ -17,6 +17,7 @@
 <meta property="og:image" content="{{ site.url }}/assets/img/share.png">
 <meta name="color-scheme" content="light dark">
 <style>{{ siteCss.text | safe }}</style>
+<script>{{ themeJs.text | safe }}</script>
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="{{ site.name }}: new and updated" href="/feed.xml">
 {% if not noindex %}{% jsonLd %}{% endif %}
@@ -45,6 +46,7 @@
       {% if site.github %}<li><a href="{{ site.github }}">GitHub</a></li>{% endif %}
       <li><a href="/cv/">CV</a></li>
       <li><a href="/privacy/">Privacy</a></li>
+      <li><button class="theme-toggle" type="button"><span class="tt-to-dark">Dark</span><span class="tt-to-light">Light</span></button></li>
     </ul>
     <p class="small">Last updated <time datetime="{{ buildDate | dateIso }}">{{ buildDate | dateLong }}</time></p>
   </div>

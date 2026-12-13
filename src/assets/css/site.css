@@ -1,5 +1,5 @@
 /* Daniel Brockwell: one hand-written stylesheet. Tokens from the design spec; all text pairings
-   pass WCAG AA. Dark mode follows the device. */
+   pass WCAG AA. Dark mode follows the device, unless the footer button says otherwise. */
 :root {
   --bg: #F6F7F3; --surface: #FFFFFF; --ink: #1A1F1C; --muted: #56605A; --border: #D5DAD2;
   --accent: #1F6F5C; --on-accent: #FFFFFF; --warn: #8A5A00; --warn-fill: #F2A33A; --on-warn-fill: #1A1F1C; --code-bg: #ECEFE8;
@@ -15,8 +15,10 @@
   --radius: 6px; --gutter: 16px;
   color-scheme: light dark;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
+/* dark: the device's choice, unless the footer button picked one (theme.js sets data-theme on <html>);
+   screen only, so printing stays light */
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) {
     --bg: #121614; --surface: #1A201D; --ink: #E7ECE6; --muted: #A3ADA5; --border: #2E3732;
     --accent: #6FCFB4; --on-accent: #121614; --warn: #E0B050; --warn-fill: #E9A23B; --on-warn-fill: #121614; --ok: #6FD08C; --bad: #F28B82; --code-bg: #1F2622; --bezel: #0B0E0C;
     --k-yes: #5E9C7B; --k-yes-edge: #467A5E; --on-k-yes: #0D1210;
@@ -24,6 +26,16 @@
     --k-no: #0A0D0B; --k-no-edge: #414B45; --on-k-no: #98A39B;
   }
 }
+@media screen {
+  :root[data-theme=dark] {
+    --bg: #121614; --surface: #1A201D; --ink: #E7ECE6; --muted: #A3ADA5; --border: #2E3732;
+    --accent: #6FCFB4; --on-accent: #121614; --warn: #E0B050; --warn-fill: #E9A23B; --on-warn-fill: #121614; --ok: #6FD08C; --bad: #F28B82; --code-bg: #1F2622; --bezel: #0B0E0C;
+    --k-yes: #5E9C7B; --k-yes-edge: #467A5E; --on-k-yes: #0D1210;
+    --k-part: #CCAB4C; --k-part-edge: #9A7F38; --on-k-part: #0D1210;
+    --k-no: #0A0D0B; --k-no-edge: #414B45; --on-k-no: #98A39B;
+  }
+}
+@media screen { :root[data-theme=light] { color-scheme: light; } :root[data-theme=dark] { color-scheme: dark; } }
 @media (min-width: 600px) { :root { --gutter: 24px; } }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -79,6 +91,15 @@ hr, .rule { border: 0; border-top: 1px dotted var(--muted); margin: 32px 0; }
 .site-footer p { margin: 0 0 8px; }
 .footer-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0 24px; padding: 0; margin: 0 0 8px; }
 .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+/* the light/dark button: only with scripts (theme.js marks <html>); says what it switches to */
+.theme-toggle { display: none; align-items: center; gap: 6px; min-height: 44px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 15px; cursor: pointer; }
+.js .theme-toggle { display: inline-flex; }
+.theme-toggle:hover { color: var(--accent); }
+.theme-toggle::before { content: ""; width: 0.8em; height: 0.8em; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+.tt-to-light { display: none; }
+@media screen and (prefers-color-scheme: dark) { :root:not([data-theme=light]) .tt-to-dark { display: none; } :root:not([data-theme=light]) .tt-to-light { display: inline; } }
+:root[data-theme=dark] .tt-to-dark { display: none; }
+:root[data-theme=dark] .tt-to-light { display: inline; }
 
 /* buttons */
 .button {

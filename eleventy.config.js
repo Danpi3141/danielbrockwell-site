@@ -84,17 +84,23 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/downloads': 'downloads' });
   eleventyConfig.addPassthroughCopy({ 'src/_redirects': '_redirects' });
   // The stylesheet goes into every page's <head> (no request to wait for before the first paint:
-  // the header and its links show with the first bytes of the page). The content security policy
-  // allows exactly that style block by its hash: src/_headers has a placeholder, written out here.
-  const siteCss = () => {
-    const text = fs.readFileSync(path.join(SRC, 'assets/css/site.css'), 'utf8');
+  // the header and its links show with the first bytes of the page), and so does the small script
+  // that puts back a light/dark choice before anything is drawn. The content security policy allows
+  // exactly those two blocks by their hashes: src/_headers has placeholders, written out here.
+  const inline = (rel) => () => {
+    const text = fs.readFileSync(path.join(SRC, rel), 'utf8');
     return { text, hash: crypto.createHash('sha256').update(text, 'utf8').digest('base64') };
   };
+  const siteCss = inline('assets/css/site.css'), themeJs = inline('assets/js/theme.js');
   eleventyConfig.addGlobalData('siteCss', siteCss);
+  eleventyConfig.addGlobalData('themeJs', themeJs);
   eleventyConfig.on('eleventy.after', ({ dir }) => {
-    const headers = fs.readFileSync(path.join(SRC, '_headers'), 'utf8');
-    if (!headers.includes("'sha256-STYLE_HASH'")) throw new Error("src/_headers: no 'sha256-STYLE_HASH' in its style-src");
-    fs.writeFileSync(path.join(dir.output, '_headers'), headers.replace("'sha256-STYLE_HASH'", `'sha256-${siteCss().hash}'`));
+    let headers = fs.readFileSync(path.join(SRC, '_headers'), 'utf8');
+    for (const [ph, f] of [['STYLE_HASH', siteCss], ['SCRIPT_HASH', themeJs]]) {
+      if (!headers.includes(`'sha256-${ph}'`)) throw new Error(`src/_headers: no 'sha256-${ph}' in its policy`);
+      headers = headers.replace(`'sha256-${ph}'`, `'sha256-${f().hash}'`);
+    }
+    fs.writeFileSync(path.join(dir.output, '_headers'), headers);
   });
   eleventyConfig.ignores.add('src/downloads/**');
   // HTML pages without the templates' indentation (it counts against each page's 64 KB);
