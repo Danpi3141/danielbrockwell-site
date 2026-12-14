@@ -18,7 +18,6 @@ The same habit runs through all of it: understand the system, measure it, then b
 ## Working on now
 
 - [Drakeloft](/android/drakeloft/), a dragon-keeping game for Android.
-- [Prime finder](/psion/prime-finder/), a prime search for the LZ64.
 - My [prime searches](/personal/primes/) and [record computations](/personal/y-cruncher/) on the PC.
 
 ## Done recently
