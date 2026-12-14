@@ -54,9 +54,10 @@ layout: layouts/base.njk
       <section aria-labelledby="compat-h">
         <h2 id="compat-h">Compatibility</h2>
         {%- set hasFree = false %}
-        {%- for m in models_list %}{% if models[m.id].free %}{% set hasFree = true %}{% endif %}{% endfor %}
+        {%- set hasFree2 = false %}
+        {%- for m in models_list %}{% if models[m.id].free %}{% set hasFree = true %}{% endif %}{% if models[m.id].free2 %}{% set hasFree2 = true %}{% endif %}{% endfor %}
         <table class="compat">
-          <thead><tr><th scope="col">Model</th><th scope="col">Runs it?</th>{% if hasFree %}<th scope="col">Free memory needed</th>{% endif %}</tr></thead>
+          <thead><tr><th scope="col">Model</th><th scope="col">Runs it?</th>{% if hasFree %}<th scope="col">{{ free_label or "Free memory needed" }}</th>{% endif %}{% if hasFree2 %}<th scope="col">{{ free2_label }}</th>{% endif %}</tr></thead>
           <tbody>
             {%- for m in models_list %}
             {%- set e = models[m.id] %}
@@ -64,6 +65,7 @@ layout: layouts/base.njk
               <th scope="row">{{ m.name }}</th>
               <td>{% if e.state == "works" %}<span class="mark mark-yes" aria-hidden="true">✓</span><span class="sr">Works</span>{% if e.hw %} <span class="mark-word">also on a real one</span>{% endif %}{% elif e.state == "limited" %}<span class="mark mark-limited" aria-hidden="true">✓</span> <span class="mark-word">Reduced</span>{% elif e.state == "no" %}<span class="mark mark-no" aria-hidden="true">✗</span><span class="sr">Not supported</span>{% else %}<span class="mark mark-maybe" aria-hidden="true">?</span><span class="sr">Untested</span>{% endif %}</td>
               {%- if hasFree %}<td class="mono">{% if e.state != "no" and e.free %}{{ e.free | bytes }} bytes{% else %}<span aria-hidden="true">–</span><span class="sr">Not applicable</span>{% endif %}</td>{% endif %}
+              {%- if hasFree2 %}<td class="mono">{% if e.state != "no" and e.free2 %}{{ e.free2 | bytes }} bytes{% else %}<span aria-hidden="true">–</span><span class="sr">Not applicable</span>{% endif %}</td>{% endif %}
             </tr>
             {%- endfor %}
           </tbody>
