@@ -165,7 +165,7 @@ RELEASES = {
         'run': 'QSUMS',
         'title': 'Quick Sums (QSUMS)',
         'folder': 'QSUMS',
-        'version': '0.9.1',
+        'version': '0.9.2',
         'date': (2026, 12, 15),
         'opk': 'dist/QSUMS.opk',              # committed in the repo
         'build_files': [],
