@@ -39,6 +39,7 @@ files:
   - { file: quick-sums-0.9.1.opk, kind: build, version: "0.9.1", date: 2026-12-15 }
   - { file: quick-sums-0.9.1-source.zip, kind: source, version: "0.9.1", date: 2026-12-15 }
 source: false
+dated_pack: true
 changelog:
   - { date: 2026-12-15, version: "0.9.3", change: "Six bugs fixed. You could see the answer to the daily chain before starting it, and a new best score in Sums could be lost when memory was nearly full. The other four were small and rarely seen." }
   - { date: 2026-12-15, version: "0.9.2", change: "Needs about 1,000 bytes less free memory: 3,144, not 4,151. It looks and plays the same, and is 122 bytes smaller on the pack." }
