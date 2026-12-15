@@ -1,10 +1,12 @@
 ---
 title: Psion Cruncher
 category: utility
-status: in-development
+status: working-build
 summary: "Pi, e, square roots and logs to thousands of digits on every Organiser II, in machine code, with checked digits."
-updated: 2026-11-27
+updated: 2026-12-15
 pack: 32K
+needs: "31,354 bytes: one 32K Datapak serves every model, and stays in the Organiser while the Cruncher runs. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
+licence: MIT
 animations:
   - { src: /assets/img/psion/cruncher/play-lz64.gif, alt: "Pi to 1,000 digits on the four-line screen: the size is typed in, the estimate says about 1 minute 11, the status screen counts up to 100%, Check OK to 1,000, then the viewer finds 999999 at digit 762", caption: "Four-line: LZ and LZ64 (3× speed)" }
   - { src: /assets/img/psion/cruncher/play-xp.gif, alt: "e to 1,000 digits on the two-line screen: the size, the estimate, the status line counting up, OK, and the digits in the viewer", caption: "Two-line: CM, XP and LA (XP 32K) (3× speed)", lines: 2 }
@@ -16,7 +18,7 @@ models:
   lz64: { state: works }
 limited_note: "The CM has no swap mode, and room for 2,760 digits of pi and 5,304 of e."
 memory_note: "The limits come from the memory free when it starts: the tables below are for a machine with nothing else in memory."
-tested_on: "the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and all 29 Organiser ROMs it has, with every digit checked against a separate model of the arithmetic."
+tested_on: "a real Organiser, and the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and all 29 Organiser ROMs it has, with every digit checked against a separate model of the arithmetic."
 screenshots:
   - { src: /assets/img/psion/cruncher/lz64-running.png, alt: "Four-line screen: Pi 10,000 digits, step 1 of 4, 16 atan 1/5, a progress bar at 59%, 1 hour 10 minutes gone and 48 minutes 15 seconds left", screen: "Pi to 10,000 digits, an hour in" }
   - { src: /assets/img/psion/cruncher/lz64-estswap.png, alt: "Four-line screen: e 75,216 digits, About 48h09, Verify off, Swap on", screen: "e on a Rampak: 75,216 digits in two days" }
@@ -26,7 +28,13 @@ screenshots:
   - { src: /assets/img/psion/cruncher/lz64-menu.png, alt: "Four-line screen: the menu: Pi, E, Root2, Root3, Root5, Phi, Ln2, Ln10, View, Bench, Stress, Setup", screen: Menu }
   - { src: /assets/img/psion/cruncher/xp-running.png, alt: "Two-line screen: Pi 10,000, step 1 of 4, 62%, 1 hour 10 minutes gone and 42 minutes 6 seconds left", screen: "Two-line: running", lines: 2 }
   - { src: /assets/img/psion/cruncher/xp-viewer.png, alt: "Two-line screen: the viewer: digits 1 to 20 of pi, 1415926535 and 8979323846", screen: "Two-line: the viewer", lines: 2 }
-changelog: []
+files:
+  - { file: cruncher-0.9-psion.zip, kind: psion, version: "0.9", date: 2026-12-15 }
+  - { file: cruncher-0.9.opk, kind: build, version: "0.9", date: 2026-12-15 }
+  - { file: cruncher-0.9-source.zip, kind: source, version: "0.9", date: 2026-12-15 }
+source: false
+changelog:
+  - { date: 2026-12-15, version: "0.9", change: "Working build, the first released: run on a real Organiser, and tested in the emulator on all 29 Organiser ROMs." }
 ---
 
 ## About
@@ -37,9 +45,19 @@ It runs on every Organiser II, CM to LZ64, all in 6303 machine code; OPL only st
 
 It shares its tools with [BigNum](/psion/bignum/), the big-number calculator.
 
+## Install
+
+1. Download the **Organiser files** zip and unzip it.
+2. Serve the folder with Psi2Win and run `RPBOOT` on the Organiser: it copies the program onto an empty 32K pack. [Getting started](/psion/getting-started/) has the steps.
+3. **Prog**, **Run**, type `B:PSICRN` (or the pack you chose) and press <kbd>EXE</kbd>.
+
+In the Jape emulator, use the pack image instead: **Select OPK file**, choose it, **Create**, then **Slot B**, and run `B:PSICRN`.
+
+Leave the pack in while it runs. It starts with 4,804 bytes free; the more memory there is, the more digits fit. For swap mode, put a Rampak in the other slot.
+
 ## Where it has got to
 
-Version 0.9 (27 November) has everything in the design's first version: the eight constants, each with its own formula and a second one for Verify; any size from 12 digits to the machine's limit; an estimate of the time before a run and the time left during it; the check table; a viewer with Go to, Find and Counts; saving results and viewing them later; swap mode on one Rampak or two; checkpoints; a benchmark and a stress test. It has passed on all 29 Organiser ROMs in the emulator.
+Version 0.9 is a working build, run on a real Organiser. It has everything in the design's first version: the eight constants, each with its own formula and a second one for Verify; any size from 12 digits to the machine's limit; an estimate of the time before a run and the time left during it; the check table; a viewer with Go to, Find and Counts; saving results and viewing them later; swap mode on one Rampak or two; checkpoints; a benchmark and a stress test. It has also passed on all 29 Organiser ROMs in the emulator.
 
 Harder constants, such as Euler's gamma, Catalan's constant and zeta(3), are not in this version, and nor are hex digits or sending digits to a PC.
 

@@ -151,6 +151,16 @@ RELEASES = {
         'build_files': [],
         'models': 'LZ and LZ64',
     },
+    'cruncher': {
+        'run': 'PSICRN',
+        'title': 'Psion Cruncher',
+        'folder': 'Cruncher',
+        'version': '0.9',
+        'date': (2026, 12, 15),
+        'opk': 'build/game/PSICRN.opk',
+        'build_files': ['build/game/PSICRN.opk', 'build/game/PSICRN.opl', 'build/game/budget.txt'],
+        'models': 'CM (no swap mode), XP, LA (XP 32K), LZ and LZ64',
+    },
 }
 
 MIT = """MIT License
