@@ -5,7 +5,7 @@ status: working-build
 summary: "Mental arithmetic for every Organiser II: 30 seconds of quick sums, and nine-step chains against a stopwatch."
 updated: 2026-12-15
 pack: 8K
-needs: "8,147 bytes: one 8K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT: from a CM, XP or LA (XP 32K) that takes a 16K pack or larger, because the loader puts its list of files on the pack as well."
+needs: "8,147 bytes: one 8K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT: from a CM, XP or LA (XP 32K), use a 16K pack or larger, as loading puts an extra file on the pack."
 licence: MIT
 animations:
   - { src: /assets/img/psion/quick-sums/play-lz64.gif, alt: "A run of Sums on the four-line screen: each sum goes as soon as its answer is typed, the time counts down from 30, and the report says Total 20, new best, You beat 61.8%, slowest sum 5 + 6 = 11, 3.2 seconds", caption: "Sums, four-line: LZ and LZ64 (2× speed)" }
@@ -40,7 +40,7 @@ files:
   - { file: quick-sums-0.9.1-source.zip, kind: source, version: "0.9.1", date: 2026-12-15 }
 source: false
 changelog:
-  - { date: 2026-12-15, version: "0.9.3", change: "Six faults found by a stress test are fixed. ON/CLEAR on a daily chain's start screen showed its answer before the one attempt had begun. With A: nearly full, a new best in Sums could go unsaved without a word: a save that fails is now made again on leaving. Practice with no best time yet said Best 0.0s, a streak of 100 days scrolled the four-line report, the stopwatch showed *** from 1,000 seconds, and a damaged setting in A:QSBEST stopped Options with an error." }
+  - { date: 2026-12-15, version: "0.9.3", change: "Six bugs fixed. You could see the answer to the daily chain before starting it, and a new best score in Sums could be lost when memory was nearly full. The other four were small and rarely seen." }
   - { date: 2026-12-15, version: "0.9.2", change: "Needs about 1,000 bytes less free memory: 3,144, not 4,151. It looks and plays the same, and is 122 bytes smaller on the pack." }
   - { date: 2026-12-15, version: "0.9.1", change: "Working build, the first released: run on a real LZ64, and tested in the emulator on all 29 Organiser ROMs." }
 ---
@@ -49,7 +49,7 @@ changelog:
 
 Two mental arithmetic games in one program, called QSUMS on the Organiser.
 
-**Sums** gives you 30 seconds to answer as many small sums as you can: adding, taking away, multiplying and dividing with numbers up to 12. An answer is taken the moment it is right, with no <kbd>EXE</kbd>. The report gives your total, your slowest sum, and the share of players the total would beat.
+**Sums** gives you 30 seconds to answer as many small sums as you can: adding, taking away, multiplying and dividing with numbers up to 12. An answer is taken the moment it is right, with no <kbd>EXE</kbd>. The report gives your total, your slowest sum, and the percentage of players you beat.
 
 **Chain** gives a start number and nine steps to follow in your head (+17, x3/4, HALVE, x15%), against a stopwatch with a target of 30 seconds. There are three levels, a daily chain that is the same on every Organiser, and a mode for two players.
 
@@ -58,8 +58,8 @@ Sums is modelled on the website [Speedsums](https://speedsums.com/), and Chain o
 ## Install
 
 1. Download the **Organiser files** zip and unzip it.
-2. Serve the folder with Psi2Win and run `RPBOOT` on the Organiser: it copies the program onto a pack. From an LZ or LZ64 an 8K pack is enough; from a CM, XP or LA (XP 32K), use 16K or larger. [Getting started](/psion/getting-started/) has the steps.
-3. On a CM, take the Comms Link off and press <kbd>ON/CLEAR</kbd> at the main menu: its software leaves too little memory for Chain.
+2. Serve the folder with Psi2Win and run `RPBOOT` on the Organiser: it copies the program onto a pack. From an LZ or LZ64, an 8K pack is enough. From a CM, XP or LA (XP 32K), use a 16K pack or larger, as loading puts an extra file on the pack. [Getting started](/psion/getting-started/) has the steps.
+3. On a CM, unplug the Comms Link and press <kbd>ON/CLEAR</kbd> at the main menu before playing, or Chain won't have enough memory.
 4. **Prog**, **Run**, type `B:QSUMS` (or the pack you chose) and press <kbd>EXE</kbd>.
 
 In the Jape emulator, use the pack image instead: **Select OPK file**, choose it, **Create**, then **Slot B**, and run `B:QSUMS`.
@@ -68,18 +68,18 @@ Moving up from an earlier version? Start with an empty pack, and keep `A:QSBEST`
 
 ## Manual
 
-Type answers on the letter keys that carry the digits. There is no need for <kbd>SHIFT</kbd> or number lock, though both work. <kbd>DEL</kbd> takes back a digit, and <kbd>ON/CLEAR</kbd> empties the entry; with nothing typed, it gives up the game.
+Type answers on the letter keys that carry the digits. There is no need for <kbd>SHIFT</kbd> or number lock, though both work. <kbd>DEL</kbd> takes back a digit, and <kbd>ON/CLEAR</kbd> clears what you've typed. Press it with nothing typed to end the game.
 
 | Menu | |
 |---|---|
 | Sums | The clock waits on the first sum, and starts when you answer it |
 | Chain | A random chain for one player |
-| Daily | Today's chain at each level: one attempt, which begins with the first <kbd>RIGHT</kbd>, and a streak for finishing it day after day. After that you can play it again for practice |
+| Daily | Today's chain at each level. You get one try, which starts when you press <kbd>RIGHT</kbd>. Finish one every day to build a streak. You can replay it for practice |
 | Two | Two players take turns at different random chains, and the faster wins the round |
-| Options | Whether running totals are checked as you type them |
+| Options | Choose whether the game checks your running totals |
 | Help | The version and credit |
 
-In a chain, <kbd>RIGHT</kbd> starts the stopwatch and shows the next step, and <kbd>LEFT</kbd> goes back. You can do it all in your head and type only the last answer, or type the running total at each step: when it is right, the next step comes up by itself. With checking turned off, those totals are only a notepad. Giving up a chain shows its answer. The stopwatch stops at 999 seconds.
+In a chain, <kbd>RIGHT</kbd> starts the stopwatch and shows the next step, and <kbd>LEFT</kbd> goes back. You can do it all in your head and type only the last answer, or type the running total at each step: when it is right, the next step comes up by itself. If checking is off, the totals you type are just notes for you. Giving up a chain shows its answer. The stopwatch stops at 999 seconds.
 
 | | Beginner | Intermediate | Advanced |
 |---|---|---|---|
@@ -88,22 +88,19 @@ In a chain, <kbd>RIGHT</kbd> starts the stopwatch and shows the next step, and <
 | Double and halve | Yes | Yes | No |
 | Squares | No | Yes | Yes |
 | Cubes and square roots | No | No | Yes |
-| Fractions | None | Thirds, quarters and fifths | Thirds to ninths, up to just under 3 |
+| Fractions | None | Such as x2/3, x3/4 or x4/5 | Harder ones, such as x5/8 or x2 1/3 |
 | Percentages | None | 10, 20, 25, 50 and 75 | Every 5 from 5 to 150, except 100 |
 
 The best scores, the daily results, the streak and the setting are kept in `A:QSBEST`.
 
 ## Where it has got to
 
-Version 0.9.3 is a working build with everything in the design. Version 0.9.1 was run on a real LZ64; 0.9.3 has only been run in the emulator so far. Still to do on hardware: the two-line models, and the timing against a stopwatch.
+Version 0.9.3 is a working build. Everything planned is in. Version 0.9.1 was run on a real LZ64; 0.9.3 has only been run in the emulator so far. Still to do on hardware: the two-line models, and the timing against a stopwatch.
 
 ## Technical notes
 
-- It is all OPL: ten procedures, 8,036 bytes of object code, which leave 45 bytes of the 8K pack. One set of procedures serves every model, and switches an LZ or LZ64 to its four-line screen.
-- At its deepest point, building a chain for two players, it uses 3,046 bytes. As little as possible stays in memory while a chain is built: the report, Options and Help are loaded only when they are wanted.
-- The build shortens the names of procedures and shared variables, as every call carries the name. The source keeps the readable ones, and the README has a table of both.
-- The timing comes from the Organiser's own frame counter, 20 to the second, so a run lasts 30 seconds to within 0.15.
-- A chain is made from a single number by a small generator of its own, not OPL's `RND`, so a seed gives the same chain on every ROM and on a PC. All 692,043 chains the game can draw were checked against a separate model. The Organiser's 12-digit arithmetic was shown to give the same draws as whole numbers for every seed.
-- The daily seed is taken from the day's place in the 28-year calendar cycle, so a two-line Organiser whose clock is set back 28 years for its year 2000 problem still gets the right chain.
-- The stress test plays at random against a separate model of the rules, comparing every screen, and mashes the keys without waiting.
-- An Advanced chain takes about 4 seconds to build. The start number shows at once, to give you something to think about.
+- Written entirely in OPL, the Organiser's own language. It fills the 8K pack, with 45 bytes to spare.
+- One program runs on every model, and uses all four lines on an LZ or LZ64.
+- A 30-second game is timed to within 0.15 seconds.
+- Everyone gets the same daily chain, even on an older Organiser whose clock has been set back 28 years to get round its year 2000 problem.
+- All 692,043 possible chains were checked on a PC.
