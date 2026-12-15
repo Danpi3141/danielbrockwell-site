@@ -161,6 +161,24 @@ RELEASES = {
         'build_files': ['build/game/PSICRN.opk', 'build/game/PSICRN.opl', 'build/game/budget.txt'],
         'models': 'CM (no swap mode), XP, LA (XP 32K), LZ and LZ64',
     },
+    'quick-sums': {
+        'run': 'QSUMS',
+        'title': 'Quick Sums (QSUMS)',
+        'folder': 'QSUMS',
+        'version': '0.9.1',
+        'date': (2026, 12, 15),
+        'opk': 'dist/QSUMS.opk',              # committed in the repo
+        'build_files': [],
+        'skip': ('old/',),                    # the unused first draft
+        'models': 'CM, XP, LA (XP 32K), LZ and LZ64',
+        'dated_opk': True,
+        'psion_note': [
+            'Which pack: from an LZ or LZ64 it fits an 8K Datapak. On a CM, XP or LA choose a 16K',
+            'pack or larger, because the loader puts its list of files on the pack as well.',
+            'On a CM, take the Comms Link off and press ON/CLEAR at the main menu before playing:',
+            'its software leaves too little memory for the Chain games.',
+        ],
+    },
 }
 
 MIT = """MIT License
@@ -235,7 +253,8 @@ def source_files(rel):
     root = os.path.join(PROGRAMS, rel['folder'])
     prog, c1 = committed(root)
     tools, c2 = committed(TOOLS)
-    files = {'Programs/%s/%s' % (rel['folder'], k): v for k, v in prog.items()}
+    files = {'Programs/%s/%s' % (rel['folder'], k): v for k, v in prog.items()
+             if not k.startswith(tuple(rel.get('skip', ())))}
     files.update({'Tools/' + k: v for k, v in tools.items()})
     for p in rel['build_files']:
         with open(os.path.join(root, p), 'rb') as fh:
@@ -268,12 +287,15 @@ def release_txt(rel, opk_name, opk_bytes, files, commits):
         '  cd %s' % d,
         '  %-26s writes %s' % (rel.get('build_cmd', 'python tools/build.py'), rel['opk']),
         '  See README.md there for the emulator, the keys and the tests.',
+    ] + (['  The pack image carries the time it was made, in bytes 11 to 16: the rest is the same.']
+         if rel.get('dated_opk') else []) + [
         '',
         'Not in this zip',
         "  The tests run the Jape emulator's sources under Node and expect them in Emulator/",
         '  beside Programs/ and Tools/, with Organiser ROM images, which are not mine to give away.',
         '  Third-party downloads used while making the data (ext/) and caches are left out,',
         "  as the program repo's .gitignore says.",
+    ] + (['  Also left out: %s' % ', '.join(rel['skip'])] if rel.get('skip') else []) + [
         '',
     ] + ([SCRUB_NOTE, ''] if commits.get('scrubbed') else []) + [
         '%d files.' % (len(files) + 2),
@@ -301,6 +323,7 @@ def psion_readme(rel, names):
         '  5. PROG > RUN %s on that pack.' % run,
         '  RPBOOT uses RPLOAD on an LZ or LZ64 and RPLOADCM on a CM, XP or LA. Delete A:RPLOAD',
         '  afterwards to free its memory.',
+    ] + (['', *rel['psion_note']] if rel.get('psion_note') else []) + [
         '',
         'Files',
     ]
