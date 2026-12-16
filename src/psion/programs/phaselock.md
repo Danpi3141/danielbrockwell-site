@@ -34,14 +34,14 @@ screenshots:
   - { src: /assets/img/psion/phaselock/lz64-wave.png, alt: "Four-line screen in wave 1: the ship on the left firing, drone enemies across the lanes and scattered stars", screen: "Wave 1" }
   - { src: /assets/img/psion/phaselock/lz64-card.png, alt: "Four-line screen: the status card for WAVE 1: DRONES, with score 0, three lives and EXE=GO", screen: Status card }
 changelog:
-  - { date: 2026-12-15, version: "1.0", change: "First release. It plays the same, in 4,800 bytes of free memory (8,192 before) and on a 16K Datapak (32K before). It says how much memory is missing if there is too little. Fixed: the Organiser could switch itself off in the middle of a wave and leave the ship invisible; a damaged score file stopped the game from starting; ON/CLEAR pressed while a card was drawn froze the screen, and held too long could end the game." }
+  - { date: 2026-12-15, version: "1.0", change: "First release. It plays the same but needs far less: 4,800 bytes of free memory (8,192 before) and a 16K Datapak (32K before). Fixed: the Organiser could switch itself off in the middle of a wave, and ON/CLEAR pressed at the wrong moment could freeze the screen or end the game. Smaller faults went too." }
   - { date: 2026-11-25, version: "0.9.1", change: "An alarm that rings in a wave pauses the game, and EXE goes on with the screen whole. Before, the wave went on as soon as it stopped, with the ship missing until it moved. It needs 50 more bytes of memory." }
-  - { date: 2026-11-20, version: "0.9", change: "Working build: milestones 1 to 6, tested in the emulator; made harder after the first play-through." }
+  - { date: 2026-11-20, version: "0.9", change: "First working build, made harder after the first play-through." }
 ---
 
 ## About
 
-A side-scrolling shooter that moves the stars, the enemies and the ship one pixel at a time at 20 frames a second. One machine-code routine runs a whole wave; OPL does the title, the wave data, the status cards and the high scores.
+A side-scrolling shooter that moves the stars, the enemies and the ship one pixel at a time at 20 frames a second. The waves are machine code; the title, the status cards and the high scores are in OPL.
 
 Three lives, eight waves and a boss, about ten minutes. The ship fires by itself. Two rules make it hard:
 

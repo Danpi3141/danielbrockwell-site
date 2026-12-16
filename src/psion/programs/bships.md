@@ -13,7 +13,7 @@ models:
   la:   { state: works, free: 2731, free2: 3365 }
   lz:   { state: works, free: 3075, free2: 3709 }
   lz64: { state: works, free: 3075, free2: 3709 }
-memory_note: "Measured in the emulator. BSHIPS starts with the Solo or Pass figure free. A link game needs 634 bytes more, for the link's code, which is read in when Link is first chosen; if there is not room then, Link says how many more bytes it needs and the other games still play. On a CM or XP the Comms Link's own code counts as free: when there is not room otherwise, BSHIPS takes it out of memory while it runs and puts it back on leaving."
+memory_note: "Measured in the emulator. A link game needs 634 bytes more. Without them, Link says how many more bytes it needs, and the other games still play. On a CM or XP, BSHIPS can use the memory that the Comms Link's own software takes up, and puts that software back when you leave."
 tested_on: "the Jape emulator, with a serial port added for the Comms Link: solo games on all 29 Organiser ROMs it has, and link games between every model with every Comms Link version from 1.1 to 4.2. Not yet on real Organisers."
 screenshots:
   - { src: /assets/img/psion/bships/lz64-play-a.png, alt: "Four-line screen: the columns A to L across the top, the enemy sea below with misses as dashes and a sunk ship as blocks, and at the right ENEMY, Aim A3, the ships still afloat 4 3 3, and FIRE", screen: "Aiming at their sea" }
@@ -84,13 +84,14 @@ It learns only what a player would: miss, hit, or sunk and the length. Over 3,00
 
 Version 0.9.0 (13 December) is complete in the emulator: solo games on every model and all 29 Organiser ROMs, and link games between models with every Comms Link version.
 
-Since then, a newer build has its own serial driver. A CM with a Comms Link fitted has only about 2,200 to 2,400 bytes free, too little for a link game. So when there is not room, BSHIPS takes the Comms Link's code out of memory while it runs and boots it again on leaving, which brings link games to the CM, and to Comms Link 1.x too. Two memory rounds then cut what Solo needs by about 900 bytes on each screen size: the link's code is now read in only for a link game. Pass, two players on one Organiser, came in between.
+Since then, link games have come to the CM, and to the oldest Comms Links (1.x). To make room, BSHIPS takes the Comms Link's own software out of memory while you play, and puts it back when you leave. Solo now needs about 900 bytes less memory, and Pass is new.
 
-Still to do on real Organisers: that the cable is powered and selected by BSHIPS's own driver, which the emulator cannot show; real Comms Links and cables between two machines; the buzzer's sound; and the screen's real contrast and blink.
+Still to do on real Organisers: play over real Comms Links and a real cable, hear the buzzer, and see how the blinking looks.
 
 ## Technical notes
 
 - In memory at once: 2,675 bytes on a two-line model and 3,019 on a four-line one for Solo and Pass, and 3,309 or 3,653 in a link game, against the design's estimate of 3,050. The rest is in overlays read from the pack when needed: the menus, linking, placing, who fires first, play against the computer (Hard has its own), play over the link and on one Organiser, the end of a game, Help, and the link's code. The pack holds about 13.6K.
+- A CM with a Comms Link fitted has only about 2,200 to 2,400 bytes free, too little for a link game. So BSHIPS has its own serial driver: when there is not room, it drops the Comms Link's code from memory and boots it again on leaving.
 - The busiest 45 variables are in zero page. Others live in the launcher's own translated OPL once it has run, so the kernel itself holds little more than the two seas.
 - Each kind of line is checked for its length as well as its check letter. An answer sent again goes in lower case, and it is never answered again, so two machines can never answer each other's repeats for ever.
 - While two machines are linked, the Organiser's own switch-off is held off, so BSHIPS switches the machine off itself after the usual time with no key. Switched on again, the game carries on.

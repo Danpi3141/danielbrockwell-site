@@ -30,7 +30,7 @@ changelog: []
 
 ## About
 
-PSIWEB is a web browser for the Organiser II. The Organiser asks and a program on the PC, the gateway, answers over the Comms Link, with a Bluetooth adapter in place of the cable if you have one. The gateway fetches the page and keeps the words and links. It cuts the page into blocks of at most 250 bytes and sends each block only when the Psion asks for it.
+PSIWEB is a web browser for the Organiser II. The Organiser asks and a program on the PC, the gateway, answers over the Comms Link, with a Bluetooth adapter in place of the cable if you have one. The gateway fetches the page and keeps the words and links. It sends the page a small piece at a time, when the Psion asks for it.
 
 Pages are read a line at a time with the arrow keys. Links, form fields, buttons, pictures (20 by 16 dots) and Psion files can all be chosen. Pages can be saved to read with no PC, and bookmarked.
 
@@ -75,7 +75,7 @@ The home menu has Page, Go, Search, Wiki, News, Weather, Marks, Saved, FromPC, S
 
 ## The gateway
 
-The gateway fetches a page (15 seconds and 5 MB at most, and never a password page or a local address). It finds the main text, with a full view when the reader view finds too little. Links, form fields, buttons, pictures and Psion files become marks in the text. It translates the characters for the model, so letters the LZ has are shown and other alphabets become a note such as `[Greek]`. It keeps 200 pages, so links travel as numbers. Its window logs every request.
+The gateway fetches a page (15 seconds and 5 MB at most, and never a password page or a local address). It keeps the main text, and sends the whole page when that finds too little. Letters the Organiser cannot show become a note such as `[Greek]`. Its window lists every request.
 
 Search covers the whole web through [Mwmbl](https://mwmbl.org/), a free, non-profit search engine. DuckDuckGo adds a short summary at the top when it has one, and Wikipedia fills in when Mwmbl finds little. With a Brave Search key of your own, it can use Brave instead.
 
@@ -85,6 +85,7 @@ The link is built on **[Jaap Scherphuis](https://www.jaapsch.net/psion/)**'s tec
 
 ## Technical notes
 
+- The gateway cuts a page into blocks of at most 250 bytes. Links, form fields, buttons, pictures and Psion files become marks in the text, and it keeps 200 pages, so links travel as numbers.
 - Everything goes in the Comms Link's own packets (CRC-16, reflected, low byte first). The machine code calls the Comms Link's routines directly to connect, send, receive and disconnect, so the Psion has no serial code of its own.
 - 6,980 bytes stay in memory: the link, a cache of blocks, the layout engine and the reading screen. Everything else is one of 15 overlays read from the pack when needed. The memory left over becomes the block cache: 32 blocks on an LA or LZ, 11 on an XP.
 - One block takes 0.35 s at 9600 baud, the Comms Link's fastest, as the design estimated. In the emulator, with a gateway that answers at once, the first screen of a new page comes 0.6 to 0.7 s after <kbd>EXE</kbd>, plus the web site's own time. Bluetooth will add to that.

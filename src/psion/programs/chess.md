@@ -5,7 +5,7 @@ status: released
 summary: "A chess engine in 6303 machine code for the four-line Organisers: eight levels, about 450 to 1950 Elo against Stockfish."
 updated: 2026-11-24
 pack: 64K
-needs: "The program uses about 55K, so it fits a 64K pack or larger. The game was designed within a 256K budget, so the pack image declares a 256K Flashpak with about 55K used: in an emulator, load it into slot B of an LZ or LZ64 and the rest of the pack stays empty. On a real Organiser, load the Organiser files zip with RPBOOT onto a Rampak or Flashpak of 64K or more in B: or C:."
+needs: "About 55K: a 64K pack or larger. In an emulator, load the pack image into slot B of an LZ or LZ64; it shows as a 256K Flashpak that is mostly empty. On a real Organiser, load the Organiser files zip with RPBOOT onto a Rampak or Flashpak of 64K or more in B: or C:."
 licence: MIT
 animations:
   - { src: /assets/img/psion/chess/play-lz64.gif, alt: "Chess on the four-line screen: after 1.e4 e5 the player types G1F3 and F1C4, the Psion pauses to think and replies Nc6, then Nf6, while the view switches between the two halves of the board", screen: "Four-line: LZ and LZ64" }
@@ -15,7 +15,7 @@ models:
   la:   { state: no }
   lz:   { state: works, free: 16869 }
   lz64: { state: works, hw: true, free: 16869 }
-memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to play and save. Chess picks the biggest table that still leaves room for its save file: 128 entries from 16,869, 256 from 17,771, the full 512 from 19,563 (18,117 once the save file exists). With 15,427 to 16,868 it plays without saving."
+memory_note: "Measured in the emulator on a fresh machine: enough to play and save. Chess remembers positions it has already looked at, and remembers more when more memory is free, up to 19,563 bytes. With 15,427 to 16,868 it plays but cannot save."
 tested_on: "a real LZ64, and the Jape emulator (LZ and LZ64)."
 files:
   - { file: chess-1.2.1-psion.zip, kind: psion, version: "1.2.1", date: 2026-11-24 }
@@ -36,18 +36,18 @@ screenshots:
   - { src: /assets/img/psion/chess/lz64-hint.png, alt: "Four-line screen: the bottom line reads HINT E1G1, suggesting castling", screen: Hint }
 changelog:
   - { date: 2026-11-24, version: "1.2.1", change: "Fixes the TRAP crash with Chess on two packs: a version now only uses its own game files, whatever is on the other pack." }
-  - { date: 2026-11-24, version: "1.2", change: "Needs 1,556 bytes less free memory with room for the save file, takes 6.7K less of the pack, thinks about 5% faster and starts in about 2 seconds instead of 3. The moves are the same for the same number of positions searched. An alarm ringing during a game no longer leaves the board blank until a key is pressed." }
-  - { date: 2026-11-22, version: "1.1", change: "The launcher keeps room for the save file, so a game that starts with a bigger table can always be saved. 1.0 could pick its full table and then show CANNOT SAVE: NO ROOM with 19,712 to 21,086 bytes free." }
+  - { date: 2026-11-24, version: "1.2", change: "Needs 1,556 bytes less free memory and 6.7K less of the pack, thinks about 5% faster and starts in about 2 seconds instead of 3. Fixed: an alarm ringing during a game left the board blank until a key was pressed." }
+  - { date: 2026-11-22, version: "1.1", change: "A game can now always be saved. 1.0 sometimes filled the memory and then said CANNOT SAVE: NO ROOM." }
   - { date: 2026-11-21, version: "1.0", change: "First release." }
 ---
 
 ## About
 
-A full chess game for the LZ and LZ64. The engine is written in 6303 assembler and matched node for node against a JavaScript reference engine, so every change could be measured before it went onto the Organiser. Eight levels run from about 450 to about 1950 Elo; level 7, at 30 seconds a move, plays at about 1700. These are estimates from matches against Stockfish at limited strength, not ratings from games against people (see the technical notes).
+A full chess game for the LZ and LZ64. The engine is machine code. A copy of it on a PC plays in exactly the same way, so every change could be tested there first. Eight levels run from about 450 to about 1950 Elo; level 7, at 30 seconds a move, plays at about 1700. These are estimates from matches against Stockfish at limited strength, not ratings from games against people (see the technical notes).
 
-It has a position book of 4,887 positions that recognises transpositions, and plays king and pawn against king perfectly from a compressed distance table on the pack. The game has clocks, take back, hints, a move list, game review with analysis, set-up, a real-board mode, two-player mode, and PGN export and import.
+It knows 4,887 opening positions, and recognises them even when the moves come in a different order. It plays king and pawn against king perfectly. The game has clocks, take back, hints, a move list, game review with analysis, set-up, a real-board mode, two-player mode, and PGN export and import.
 
-The game picks the largest transposition table the free RAM allows, so it runs on a 32K LZ with a smaller table and on an LZ64 with the full one.
+It runs on a 32K LZ, and uses the extra memory of an LZ64 to remember more positions as it thinks.
 
 ## Install
 
@@ -82,8 +82,9 @@ While it thinks, any key makes it move now. The menu has new game, level, take b
 
 ## Technical notes
 
+- The engine is written in 6303 assembler and matched node for node against a JavaScript reference engine. Its opening book recognises transpositions, and king and pawn against king comes from a compressed distance table on the pack.
 - The engine searches about 70 to 120 positions a second on the Organiser.
-- The game takes 17,732 bytes of RAM with its full 512-entry transposition table; with room for the save file it needs 19,563 bytes free for that table, 16,869 for the smallest. Part of it lives in memory the Organiser is not using while the game runs: zero page, the menu-text buffer, and the launcher's own code once it has run. What the Organiser needs back is restored on leaving.
+- The game takes 17,732 bytes of RAM with its full 512-entry transposition table; with room for the save file it needs 19,563 bytes free for that table (18,117 once the save file exists), 17,771 for 256 entries and 16,869 for 128, the smallest. Part of it lives in memory the Organiser is not using while the game runs: zero page, the menu-text buffer, and the launcher's own code once it has run. What the Organiser needs back is restored on leaving.
 - The program takes about 55K, so a 64K pack holds it. It was designed within a 256K budget, which leaves room to grow: small extra endgame tables are a possibility, though tests so far suggest they add little strength.
 - **How the levels were measured.** On a PC, the reference engine, which searches the same way as the Organiser's, played 484-game matches against Stockfish set to a limited strength (its UCI_Elo setting, 1320 to 2000). It used the same book and endgame table, and each level's position budget: about 69 positions for each second of thinking time. Levels 1 to 3 are weaker than Stockfish's lowest setting, so they were measured against level 4 instead. The results are approximate benchmarks on Stockfish's own scale, with margins of about 20 to 35 points at levels 4 to 8. They are not ratings earned in rated play, and Stockfish's scale does not line up exactly with FIDE or online ratings.
 - Bishop and knight mates succeed in about 80% of random starts.

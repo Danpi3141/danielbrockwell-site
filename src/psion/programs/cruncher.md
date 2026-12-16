@@ -71,7 +71,7 @@ The most digits there is room for, which the program offers as `Max` when it ask
 | Pi, ln 2, ln 10 | 2,760 | 12,612 | 22,476 | 21,684 | 21,708 |
 | e, the roots, the golden ratio | 5,304 | 24,396 | 43,512 | 41,976 | 42,036 |
 
-With Verify on, e can be checked by its second formula up to about half these sizes; above that it is checked by the same series taken two terms at a time. Checkpoints on A: halve the limit, because the copy needs the room; on a Rampak they do not.
+With Verify on, e can be checked by its second formula up to about half these sizes. Above that, it is checked by the first formula worked out in a different way. Checkpoints on A: halve the limit, because the copy needs the room; on a Rampak they do not.
 
 Swap mode with one 32K Rampak in C:, with the time the program estimates for that size (48h09 is 48 hours 9 minutes, 7d17 is 7 days 17 hours). Pi and the logs keep their sum in memory and only one number on the pack, so memory still sets their limit:
 
@@ -93,7 +93,7 @@ With more pack room, e, the roots and the golden ratio go further:
 | Two 32K Rampaks, the program on one of them | 78,204 · 51h55 | 78,204 · 88h29 | 78,204 · 88h47 | 78,204 · 82h17 |
 | 64K free: a 64K RAM pack, or two empty Rampaks with the program on A: of an LZ64 | 151,056 · 7d17 | 130,056 · 10d04 | 129,444 · 10d03 | 144,228 · 11d15 |
 
-Beyond 64K of room nothing more is used: a number is at most 65,000 bytes, about 151,000 digits of e, because its length and every position in it are 16 bits. The roots stop sooner, where their divisors outgrow 16 bits.
+More than 64K of room makes no difference: about 151,000 digits of e is the longest number the program can handle. The roots stop sooner.
 
 ## Run times
 
@@ -113,6 +113,7 @@ The time grows with the square of the digits: twice the digits take four times a
 
 ## Technical notes
 
+- A number is at most 65,000 bytes, about 151,000 digits of e, because its length and every position in it are 16 bits. The roots stop sooner, where their divisors outgrow 16 bits. Above the limit of its second formula, e is verified by the same series taken two terms at a time.
 - The methods are those of the 1960s and 1970s, when computers were this size: every step combines a long number with a short one in a single pass. Pi is Machin's 16 atan(1/5) − 4 atan(1/239), verified by Gauss's three-term formula; ln 2 and ln 10 are sums of atanh(1/x), and each verifies the other's formula. e and the roots are nested series: each root comes from a near miss such as 99² = 2 · 70² + 1, which gains about four digits a term.
 - e is verified by the series for 1/e: the two are multiplied, column by column, and the product must come to 1.
 - The check table holds a 16-bit check of every 1,000 digits, 1,842 bytes in all, made from two independent sources of digits that agree.
