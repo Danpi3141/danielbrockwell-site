@@ -3,19 +3,19 @@ title: Quick Sums
 category: game
 status: working-build
 summary: "Mental arithmetic for every Organiser II: 30 seconds of quick sums, and nine-step chains against a stopwatch."
-updated: 2026-12-15
+updated: 2026-12-16
 pack: 8K
-needs: "8,147 bytes: one 8K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT: from a CM, XP or LA (XP 32K), use a 16K pack or larger, as loading puts an extra file on the pack."
+needs: "7,955 bytes: one 8K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT: from a CM, XP or LA (XP 32K), use a 16K pack or larger, as loading puts an extra file on the pack."
 licence: MIT
 animations:
   - { src: /assets/img/psion/quick-sums/play-lz64.gif, alt: "A run of Sums on the four-line screen: each sum goes as soon as its answer is typed, the time counts down from 30, and the report says Total 20, new best, You beat 61.8%, slowest sum 5 + 6 = 11, 3.2 seconds", caption: "Sums, four-line: LZ and LZ64 (2× speed)" }
   - { src: /assets/img/psion/quick-sums/play-cm.gif, alt: "A Beginner chain on the two-line screen: start with 5, then nine steps such as +13, HALVE and x3, each running total typed, finished in 18.1 seconds: Beat 30! New best!", caption: "Chain, two-line: CM, XP and LA (XP 32K) (2× speed)", lines: 2 }
 models:
-  cm:   { state: works, free: 3144 }
-  xp:   { state: works, free: 3144 }
-  la:   { state: works, free: 3144 }
-  lz:   { state: works, free: 3144 }
-  lz64: { state: works, free: 3144 }
+  cm:   { state: works, free: 2647 }
+  xp:   { state: works, free: 2647 }
+  la:   { state: works, free: 2647 }
+  lz:   { state: works, free: 2647 }
+  lz64: { state: works, free: 2647 }
 memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to play every game and keep the best scores."
 tested_on: "the Jape emulator: 516 checks across all 29 Organiser ROMs it has, all passed. An earlier version, 0.9.1, has been run on a real LZ64. The two-line models have not been tried on real hardware yet."
 screenshots:
@@ -29,6 +29,9 @@ screenshots:
   - { src: /assets/img/psion/quick-sums/cm-report.png, alt: "Two-line screen: 38, Beat 99.13%, Slow 10÷2 5.2s", screen: "Two-line: the report", lines: 2 }
   - { src: /assets/img/psion/quick-sums/cm-step.png, alt: "Two-line screen: 4/9 -16, 7s, and =2 typed so far", screen: "Two-line: a step of a chain", lines: 2 }
 files:
+  - { file: quick-sums-0.9.4-psion.zip, kind: psion, version: "0.9.4", date: 2026-12-16 }
+  - { file: quick-sums-0.9.4.opk, kind: build, version: "0.9.4", date: 2026-12-16 }
+  - { file: quick-sums-0.9.4-source.zip, kind: source, version: "0.9.4", date: 2026-12-16 }
   - { file: quick-sums-0.9.3-psion.zip, kind: psion, version: "0.9.3", date: 2026-12-15 }
   - { file: quick-sums-0.9.3.opk, kind: build, version: "0.9.3", date: 2026-12-15 }
   - { file: quick-sums-0.9.3-source.zip, kind: source, version: "0.9.3", date: 2026-12-15 }
@@ -41,6 +44,7 @@ files:
 source: false
 dated_pack: true
 changelog:
+  - { date: 2026-12-16, version: "0.9.4", change: "Needs about 500 bytes less free memory: 2,647, not 3,144. It is 192 bytes smaller on the pack too. It plays the same, though the menu takes a moment longer to come back after a game." }
   - { date: 2026-12-15, version: "0.9.3", change: "Six bugs fixed. You could see the answer to the daily chain before starting it, and a new best score in Sums could be lost when memory was nearly full. The other four were small and rarely seen." }
   - { date: 2026-12-15, version: "0.9.2", change: "Needs about 1,000 bytes less free memory: 3,144, not 4,151. It looks and plays the same, and is 122 bytes smaller on the pack." }
   - { date: 2026-12-15, version: "0.9.1", change: "Working build, the first released: run on a real LZ64, and tested in the emulator on all 29 Organiser ROMs." }
@@ -65,7 +69,7 @@ Sums is modelled on the website [Speedsums](https://speedsums.com/), and Chain o
 
 In the Jape emulator, use the pack image instead: **Select OPK file**, choose it, **Create**, then **Slot B**, and run `B:QSUMS`.
 
-Moving up from an earlier version? Start with an empty pack, and keep `A:QSBEST`: it holds your best scores, and every version reads it. If you put 0.9.1 in `A:`, also erase `QSRUN`, `QSFILE`, `QCHAIN`, `QCGEN`, `QCRUN%`, `QCT$` and `QC2P`, as most of the procedures now have shorter names.
+Moving up from an earlier version? Start with an empty pack, and keep `A:QSBEST`: it holds your best scores, and every version reads it. If you put 0.9.1 in `A:`, also erase `QSRUN`, `QSFILE`, `QCHAIN`, `QCGEN`, `QCRUN%`, `QCT$` and `QC2P`, as most of the procedures now have shorter names. If you put 0.9.2 or 0.9.3 there, erase `QSX`.
 
 ## Manual
 
@@ -96,12 +100,14 @@ The best scores, the daily results, the streak and the setting are kept in `A:QS
 
 ## Where it has got to
 
-Version 0.9.3 is a working build. Everything planned is in. Version 0.9.1 was run on a real LZ64; 0.9.3 has only been run in the emulator so far. Still to do on hardware: the two-line models, and the timing against a stopwatch.
+Version 0.9.4 is a working build. Everything planned is in. Version 0.9.1 was run on a real LZ64; 0.9.4 has only been run in the emulator so far. Still to do on hardware: the two-line models, and the timing against a stopwatch.
 
 ## Technical notes
 
-- Written entirely in OPL, the Organiser's own language. It fills the 8K pack, with 45 bytes to spare.
+- Written entirely in OPL, the Organiser's own language. It fits an 8K pack, with 237 bytes to spare.
 - One program runs on every model, and uses all four lines on an LZ or LZ64.
+- Only what is needed is in memory at any moment. The menu leaves when a game starts, and a Sums run and its report are separate procedures, loaded in turn. The most OPL's stack holds is 2,551 bytes, while an Advanced chain is built for two players (0.9.3: 3,046).
+- The "You beat" percentages are worked out beforehand and held in two strings of 41 characters, which is about 100 bytes shorter than working them out on the Organiser.
 - A 30-second game is timed to within 0.15 seconds.
 - Everyone gets the same daily chain, even on an older Organiser whose clock has been set back 28 years to get round its year 2000 problem.
 - All 692,043 possible chains were checked on a PC.
