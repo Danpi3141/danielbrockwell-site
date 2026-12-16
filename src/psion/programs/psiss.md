@@ -12,7 +12,7 @@ models:
   lz:   { state: works }
   lz64: { state: works }
 memory_note: "A forecast needs about 2.5K free in the PSISS menu. An otherwise empty CM has enough. With less, PSISS says how many bytes to free and keeps your last forecast."
-tested_on: "the Jape emulator, on all 29 Organiser ROMs it has. Not yet on a real Organiser, and not yet compared with the real sky."
+tested_on: "the Jape emulator, on all 29 Organiser ROMs it has, and run on a real Organiser. Not yet compared with the real sky."
 screenshots:
   - { src: /assets/img/psion/psiss/lz64-pass1.png, alt: "Four-line screen: Wed 21 Jan -4.0 +2d, From 17:39:41 10° W, Top 17:43:03 89° N, Dark 17:45:29 17° E", screen: "A pass over London" }
   - { src: /assets/img/psion/psiss/lz64-menu.png, alt: "Four-line screen: the main menu: Passes, Forecast, Elements, Place, Options, Help", screen: "The main menu" }
@@ -64,7 +64,7 @@ That shows the sums are right, not that the station will be on time. Air drag an
 
 ## Where it has got to
 
-Version 0.12.0 (15 December) has everything that was planned, and works on every model in the emulator. Still to do: run it on a real Organiser, then go outside and check a forecast against the real station.
+Version 0.12.0 (15 December) has everything that was planned, and works on every model in the emulator. It has now run on a real Organiser too. Still to do: go outside and check a forecast against the real station.
 
 ## Technical notes
 
