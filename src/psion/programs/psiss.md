@@ -14,7 +14,7 @@ models:
   lz:   { state: works, free: 4000 }
   lz64: { state: works, hw: true, free: 4000 }
 memory_note: "Free memory as the Organiser's FREE reports it, measured in the emulator: enough for a week's visible passes. Each extra pass takes about 20 bytes. If the memory fills up, PSISS shows the passes it has found so far."
-tested_on: "a real LZ64, and the Jape emulator on all 29 Organiser ROMs it has. Its forecasts have not been compared with the real sky yet."
+tested_on: "a real LZ64, and the Jape emulator on all 29 Organiser ROMs it has. Its forecasts line up with other space station apps."
 screenshots:
   - { src: /assets/img/psion/psiss/lz64-pass1.png, alt: "Four-line screen: Wed 21 Jan -4.0 +2d, From 17:39:41 10° W, Top 17:43:03 89° N, Dark 17:45:29 17° E", screen: "A pass over London" }
   - { src: /assets/img/psion/psiss/lz64-menu.png, alt: "Four-line screen: the main menu: Passes, Forecast, Elements, Place, Options, Help", screen: "The main menu" }
@@ -86,11 +86,13 @@ A CM has too little memory to run PSISS with the Comms Link fitted. There, a sma
 
 In 630 forecasts at random places and dates, PSISS found the same 6,030 passes as a slower, plainer search on a PC, and every time was within 1.4 seconds of it.
 
-That shows the sums are right, not that the station will be on time. Air drag and engine burns change its orbit, so a forecast from old numbers drifts. PSISS puts a **?** on a pass when the numbers will be more than 10 days old by then, and warns you before a forecast when they are more than 14 days old.
+Its forecasts on a real LZ64 also line up with other space station apps.
+
+The station itself can still be early or late. Air drag and engine burns change its orbit, so a forecast from old numbers drifts. PSISS puts a **?** on a pass when the numbers will be more than 10 days old by then, and warns you before a forecast when they are more than 14 days old.
 
 ## Where it has got to
 
-Version 0.12.0 is a working build. Everything planned is in, and it has run on a real LZ64. Still to do: try it on a real two-line model, then go outside and check a forecast against the real station.
+Version 0.12.0 is a working build. Everything planned is in, and it has run on a real LZ64. Its forecasts line up with other space station apps. Still to do: try it on a real two-line model.
 
 ## Technical notes
 
