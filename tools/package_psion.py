@@ -69,8 +69,8 @@ RELEASES = {
         'run': 'REV',
         'title': 'Reversi',
         'folder': 'Reversi',
-        'version': '1.0.1',
-        'date': (2026, 11, 24),        # 0.9 (21 Nov) and 1.0 (22 Nov) stay downloadable
+        'version': '1.1',
+        'date': (2026, 12, 16),        # 0.9 (21 Nov), 1.0 (22 Nov) and 1.0.1 (24 Nov) stay downloadable
         'opk': 'build/game/REV.opk',
         'build_files': ['build/game/REV.opk', 'build/game/REV.opl', 'build/game/REVG.opl',
                         'build/game/budget.txt'],

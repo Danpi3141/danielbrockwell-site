@@ -3,22 +3,25 @@ title: Reversi
 category: game
 status: released
 summary: "Reversi on an 8 by 6 board for every Organiser II: eight levels, a coach, review, and one 16K pack."
-updated: 2026-11-24
+updated: 2026-12-16
 pack: 16K
-needs: "16,355 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, write it to a 16K or 32K Datapak, or load the Organiser files zip with RPBOOT."
+needs: "14,428 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, write it to a 16K or 32K Datapak, or load the Organiser files zip with RPBOOT."
 licence: MIT
 animations:
   - { src: /assets/img/psion/reversi/play-lz64.gif, alt: "Reversi on the four-line screen: the opening moves of a game, the panel showing the discs each move turns, and the Psion thinking with its progress bar before each reply", screen: "Four-line: LZ and LZ64" }
   - { src: /assets/img/psion/reversi/play-cm.gif, alt: "The same three Reversi moves on the two-line screen, with the scores and the Psion's search display", screen: "Two-line: CM, XP and LA (XP 32K)", lines: 2 }
 models:
-  cm:   { state: works, free: 5798 }
-  xp:   { state: works, free: 5798 }
-  la:   { state: works, free: 5798 }
-  lz:   { state: works, free: 5796 }
-  lz64: { state: works, hw: true, free: 5796 }
+  cm:   { state: works, free: 4224 }
+  xp:   { state: works, free: 4224 }
+  la:   { state: works, free: 4224 }
+  lz:   { state: works, free: 4222 }
+  lz64: { state: works, hw: true, free: 4222 }
 memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to play a game and save it."
-tested_on: "a real LZ64, and the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and random keys on all 29 Organiser ROMs it has."
+tested_on: "a real LZ64 (version 1.0.1, which plays the same), and version 1.1 in the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and random keys on all 29 Organiser ROMs it has."
 files:
+  - { file: reversi-1.1-psion.zip, kind: psion, version: "1.1", date: 2026-12-16 }
+  - { file: reversi-1.1.opk, kind: build, version: "1.1", date: 2026-12-16 }
+  - { file: reversi-1.1-source.zip, kind: source, version: "1.1", date: 2026-12-16 }
   - { file: reversi-1.0.1-psion.zip, kind: psion, version: "1.0.1", date: 2026-11-24 }
   - { file: reversi-1.0.1.opk, kind: build, version: "1.0.1", date: 2026-11-24 }
   - { file: reversi-1.0.1-source.zip, kind: source, version: "1.0.1", date: 2026-11-24 }
@@ -34,6 +37,7 @@ screenshots:
   - { src: /assets/img/psion/reversi/cm-thinking.png, alt: "Two-line screen: the whole board drawn in custom characters, and the Psion thinking at depth 3 with a progress bar", screen: "Two-line: CM, XP and LA (XP 32K)", lines: 2 }
   - { src: /assets/img/psion/reversi/lz64-menu.png, alt: "Four-line screen: the board with the menu beside it: New game, Take back, Tip, Swap sides", screen: Menu }
 changelog:
+  - { date: 2026-12-16, version: "1.1", change: "Needs 1,574 bytes less memory and plays exactly the same. Each of the Psion's turns takes up to 0.3 seconds longer. Two faults fixed: pressing S on a set-up board with more than 24 legal squares, and the Organiser switching itself off in the Import list." }
   - { date: 2026-11-24, version: "1.0.1", change: "Two versions can share the Organiser, one on each pack: the game only uses its own files. Before, it could load the other version's files. It needs 15 more bytes of memory." }
   - { date: 2026-11-22, version: "1.0", change: "First release. Levels 1 to 3 are much easier, so the ladder starts gently for beginners." }
   - { date: 2026-11-21, version: "0.9", change: "Working build: the core game and nine of the ten stretch goals, tested in the emulator on every model." }
@@ -78,5 +82,9 @@ While the Organiser thinks, a bar fills for each tenth of the level's search, wi
 
 ## Technical notes
 
-- The game needs 5,798 bytes free on a two-line model and 5,796 on a four-line one, so it runs on a blank 8K CM.
+- The game needs 4,224 bytes free on a two-line model and 4,222 on a four-line one, so it runs on a blank 8K CM with about 2,270 bytes to spare.
+- The game is either waiting for you or thinking, never both. Since version 1.1 the code for each takes turns in the same memory: the search is read from the pack over the screens and keys when it is the Psion's turn, and they are read back when it has moved. That saves 1,162 bytes and costs about a quarter of a second a turn.
+- Only 1,828 bytes stay in memory the whole time: the board, the move generator, the core of the search and the part that reads the pack.
+- The engine looks at about 164 positions a second, and about 250 in exact endings, where it searches to the last square. Level 8 looks at up to 24,000 positions a move.
+- The opening book has an answer to every move you can make for your first four moves: 1,298 positions in 670 bytes. Each move is stored as its place in the list of legal moves, in two or three bits.
 - Every pack, screen and RAM figure is checked by the build, and the tests run the game on every Organiser ROM the emulator has.
