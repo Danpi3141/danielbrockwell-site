@@ -25,12 +25,6 @@ Two other downloads sit beside it: the **pack image** (`.opk`), a copy of a whol
 
 RPBOOT fetches the right loader for your model by itself: RPLOAD on an LZ or LZ64, RPLOADCM on a CM, XP or LA (XP 32K). It keeps the loader in A:; delete `A:RPLOAD` afterwards if you want the memory back. The zip's `README.txt` repeats these steps and lists its files.
 
-### If it stops with DEVICE WRITE ERR
-
-The PC has kept the Organiser waiting too long. The program and your pack are fine. On the Organiser, choose **COMMS**, **SETUP** and set **HAND** to **NONE**: it starts as XON. Switch the Bluetooth adapter off and on if you use one, click **Start!** in Psi2Win again, and run `RPBOOT` again.
-
-On a Datapak, every try uses up space, so start again with an empty one.
-
 ## Running a program in an emulator
 
 1. Download the program's pack image (`.opk`).

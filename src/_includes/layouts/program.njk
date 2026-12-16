@@ -96,7 +96,7 @@ layout: layouts/base.njk
       {%- if source %}
       <p><a href="{{ source }}">{{ source }}</a>{% if licence %} ({{ licence }} licence){% endif %}</p>
       {%- elif srcZip.length %}
-      <p>The source is in the <a href="{{ downloadDir }}{{ (srcZip | first).file }}" download>source + build zip</a>{% if licence %}, under the {{ licence }} licence{% endif %}. It holds the program as committed, the shared Psion tools it builds with, and the built pack, and it rebuilds the same pack{% if dated_pack %}, apart from the date stamp inside it{% else %} byte for byte{% endif %}.</p>
+      <p>The source is in the <a href="{{ downloadDir }}{{ (srcZip | first).file }}" download>source + build zip</a>{% if licence %}, under the {{ licence }} licence{% endif %}. It holds the program{% if source_without %} without {{ source_without }}{% else %} as committed{% endif %}, the shared Psion tools it builds with, and the built pack, and it rebuilds the same pack{% if dated_pack %}, apart from the date stamp inside it{% else %} byte for byte{% endif %}.</p>
       {%- else %}
       <p>Source not published.</p>
       {%- endif %}

@@ -1,18 +1,20 @@
 ---
 title: PSISS
 category: utility
-status: in-development
+status: working-build
 summary: "When the International Space Station will pass over you, where to look, and whether you will see it."
 updated: 2026-12-16
 pack: 16K
+needs: "16,281 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT: from a CM, XP or LA (XP 32K), use a 32K pack or larger, as loading puts an extra file on the pack."
+licence: MIT
 models:
-  cm:   { state: works }
-  xp:   { state: works }
-  la:   { state: works }
-  lz:   { state: works }
-  lz64: { state: works }
-memory_note: "A forecast needs about 2.5K free in the PSISS menu. An otherwise empty CM has enough. With less, PSISS says how many bytes to free and keeps your last forecast."
-tested_on: "the Jape emulator, on all 29 Organiser ROMs it has, and run on a real Organiser. Not yet compared with the real sky."
+  cm:   { state: works, free: 4000 }
+  xp:   { state: works, free: 4000 }
+  la:   { state: works, free: 4000 }
+  lz:   { state: works, free: 4000 }
+  lz64: { state: works, hw: true, free: 4000 }
+memory_note: "Free memory as the Organiser's FREE reports it, measured in the emulator: enough for a week's visible passes. Each extra pass takes about 20 bytes. If the memory fills up, PSISS shows the passes it has found so far."
+tested_on: "a real LZ64, and the Jape emulator on all 29 Organiser ROMs it has. Its forecasts have not been compared with the real sky yet."
 screenshots:
   - { src: /assets/img/psion/psiss/lz64-pass1.png, alt: "Four-line screen: Wed 21 Jan -4.0 +2d, From 17:39:41 10° W, Top 17:43:03 89° N, Dark 17:45:29 17° E", screen: "A pass over London" }
   - { src: /assets/img/psion/psiss/lz64-menu.png, alt: "Four-line screen: the main menu: Passes, Forecast, Elements, Place, Options, Help", screen: "The main menu" }
@@ -22,7 +24,15 @@ screenshots:
   - { src: /assets/img/psion/psiss/la-pass1.png, alt: "Two-line screen: We21 17:39-17:45, 89° W>E -4.0", screen: "Two-line: the same pass", lines: 2 }
   - { src: /assets/img/psion/psiss/la-pass1p2.png, alt: "Two-line screen: Top 17:43:03, 89° N -4.0", screen: "Two-line: its highest point", lines: 2 }
   - { src: /assets/img/psion/psiss/la-menu.png, alt: "Two-line screen: the main menu: Passes, Forecast, Elements, Place", screen: "Two-line: the main menu", lines: 2 }
-changelog: []
+files:
+  - { file: psiss-0.12.0-psion.zip, kind: psion, version: "0.12.0", date: 2026-12-16 }
+  - { file: psiss-0.12.0.opk, kind: build, version: "0.12.0", date: 2026-12-16 }
+  - { file: psiss-0.12.0-source.zip, kind: source, version: "0.12.0", date: 2026-12-16 }
+source: false
+dated_pack: true
+source_without: "its tests and reports"
+changelog:
+  - { date: 2026-12-16, version: "0.12.0", change: "Working build, the first released: run on a real LZ64, and tested in the emulator on all 29 Organiser ROMs." }
 ---
 
 ## About
@@ -43,11 +53,27 @@ The first screenshot is a pass over London on Wednesday 21 January 2026:
 
 Other passes start with **Lit** in place of From: the station comes out of the Earth's shadow part of the way across.
 
+## Install
+
+1. Download the **Organiser files** zip and unzip it.
+2. Serve the folder with Psi2Win and run `RPBOOT` on the Organiser: it copies the program onto a pack. From an LZ or LZ64, an empty 16K pack is enough. From a CM, XP or LA (XP 32K), use a 32K pack. [Getting started](/psion/getting-started/) has the steps.
+3. On a CM, unplug the Comms Link and press <kbd>ON/CLEAR</kbd> at the main menu, or there won't be enough memory.
+4. **Prog**, **Run**, type `B:PSISS` (or the pack you chose) and press <kbd>EXE</kbd>.
+
+In the Jape emulator, use the pack image instead: **Select OPK file**, choose it, **Create**, then **Slot B**, and run `B:PSISS`.
+
+## Getting the orbit
+
+PSISS needs the station's latest orbit: nine numbers. The Organiser files zip has a small Python script, `pc/psiss_send.py`, that fetches them from [CelesTrak](https://celestrak.org/).
+
+- **To type them in:** run `python psiss_send.py --print` on the PC. It shows the nine numbers. On the Organiser, choose **Elements**, then **Type**.
+- **To send them:** stop Psi2Win and run `python psiss_send.py`. On the Organiser, choose **Elements**, then **Link**. This needs the `pyserial` package, which `pip install pyserial` adds.
+
 ## Using it
 
 The main menu has Passes, Forecast, Elements, Place, Options and Help.
 
-1. **Elements** is the station's orbit: nine numbers, published free by CelesTrak and others. Type them in, or fetch them from a PC over the Comms Link. The orbit keeps changing, so get new ones every week or two.
+1. **Elements** is the station's orbit: nine numbers, published free by CelesTrak and others. The orbit keeps changing, so get new ones every week or two.
 2. **Place** is where you are. London, New York, Paris and Berlin are built in, and you can change any of them to your own place.
 3. **Forecast** finds the passes. <kbd>EXE</kbd> shows the ones found so far, and <kbd>ON/CLEAR</kbd> stops.
 4. **Passes** shows the last forecast again. <kbd>UP</kbd> and <kbd>DOWN</kbd> move from pass to pass. On a two-line screen, <kbd>LEFT</kbd> and <kbd>RIGHT</kbd> show the rest of a pass.
@@ -64,7 +90,7 @@ That shows the sums are right, not that the station will be on time. Air drag an
 
 ## Where it has got to
 
-Version 0.12.0 (15 December) has everything that was planned, and works on every model in the emulator. It has now run on a real Organiser too. Still to do: go outside and check a forecast against the real station.
+Version 0.12.0 is a working build. Everything planned is in, and it has run on a real LZ64. Still to do: try it on a real two-line model, then go outside and check a forecast against the real station.
 
 ## Technical notes
 

@@ -192,6 +192,38 @@ RELEASES = {
             'its software leaves too little memory for the Chain games.',
         ],
     },
+    'psiss': {
+        'run': 'PSISS',
+        'title': 'PSISS',
+        'folder': 'PSISS',
+        'version': '0.12.0',
+        'date': (2026, 12, 16),
+        'opk': 'dist/PSISS.opk',              # committed in the repo
+        'build_files': [],
+        # the source and what builds it; the tests, their results and the reports stay in the repo
+        'skip': ('tests/', 'docs/', 'ref/psiss_reference_v2.zip', 'ref/psiss_reference_v2/README.txt',
+                 'ref/psiss_reference_v2/check_passes.py',
+                 'ref/psiss_reference_v2/expected.txt', 'ref/psiss_reference_v2/sgp4_check.txt',
+                 'tools/mkreport.js', 'tools/opcount.py', 'tools/skydata.py'),
+        'holds': 'source, tools, and the script for the PC',
+        'left_out': "the program's own tests, their results and the reports, which README.md mentions",
+        'models': 'CM, XP, LA (XP 32K), LZ and LZ64',
+        'dated_opk': '9 to 16',
+        'psion_extra': {'pc/psiss_send.py': 'pc/psiss_send.py'},
+        'psion_note': [
+            'Which pack: from an LZ or LZ64 an empty 16K pack is enough. On a CM, XP or LA choose a 32K',
+            'pack or larger, because the loader puts its list of files on the pack as well.',
+            'On a CM, take the Comms Link off and press ON/CLEAR at the main menu before running PSISS:',
+            'its software leaves too little memory.',
+            '',
+            'The orbit: PSISS needs the station\'s newest orbit, nine numbers. On the PC, with Python 3:',
+            '  python pc/psiss_send.py --print      shows the nine numbers, to type in (Elements, Type)',
+            '  python pc/psiss_send.py              sends them over the Comms Link (Elements, Link); it',
+            '                                       needs pyserial: pip install pyserial. Stop Psi2Win first.',
+            'On a CM run PSGET from the same pack instead of Elements, Link, then take the Comms Link',
+            'off and start PSISS.',
+        ],
+    },
 }
 
 MIT = """MIT License
@@ -286,7 +318,7 @@ def release_txt(rel, opk_name, opk_bytes, files, commits):
         'Released %04d-%02d-%02d. MIT licence: see LICENSE.' % rel['date'],
         '',
         'What is here',
-        '  %s/   the program: source, data, docs, tests, tools' % d,
+        '  %s/   the program: %s' % (d, rel.get('holds', 'source, data, docs, tests, tools')),
         "           (commit %s of its repo)" % commits['program'],
         '  Tools/   the shared Psion tools the build uses: OPL translator, pack writer,',
         "           RPBOOT and RPLOAD (commit %s of the Tools repo)" % commits['tools'],
@@ -309,7 +341,7 @@ def release_txt(rel, opk_name, opk_bytes, files, commits):
         '  beside Programs/ and Tools/, with Organiser ROM images, which are not mine to give away.',
         '  Third-party downloads used while making the data (ext/) and caches are left out,',
         "  as the program repo's .gitignore says.",
-    ] + (['  Also left out: %s' % ', '.join(rel['skip'])] if rel.get('skip') else []) + [
+    ] + (['  Also left out: %s' % rel.get('left_out', ', '.join(rel['skip']))] if rel.get('skip') else []) + [
         '',
     ] + ([*rel['source_note'], ''] if rel.get('source_note') else []) + ([SCRUB_NOTE, ''] if commits.get('scrubbed') else []) + [
         '%d files.' % (len(files) + 2),
@@ -400,6 +432,8 @@ def make(slug, rel, list_only=False):
                     if k.startswith(pdir) and k.count('/') == 1 and k not in skip)
     if not pfiles:
         sys.exit('STOP: %s has no committed %s folder' % (rel['folder'], pdir))
+    # files for the PC that go beside them: {path in the zip: path in the repo}
+    pfiles += sorted((k, prog[p]) for k, p in rel.get('psion_extra', {}).items())
     psion_name = '%s-%s-psion.zip' % (slug, v)
     psion_bytes = zip_bytes_of('%s-%s-psion/' % (slug, v), stamp, [
         ('README.txt', psion_readme(rel, [n for n, _ in pfiles]).encode('utf-8')),
