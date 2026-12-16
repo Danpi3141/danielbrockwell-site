@@ -17,7 +17,7 @@ Two other downloads sit beside it: the **pack image** (`.opk`), a copy of a whol
 
 ## Loading a program with RPBOOT
 
-1. Download the program's Organiser files zip and unzip it. You get a folder such as `connect4-1.0-psion`.
+1. Download the program's Organiser files zip and unzip it. You get a folder such as `connect4-1.0.1-psion`.
 2. In Psi2Win, set **Folder** to that folder, pick the Comms Link port in **Setup**, and click **Start!**.
 3. If RPBOOT isn't on the Organiser yet: **COMMS**, **RECEIVE**, **PROCEDURE**, type `RPBOOT` and press <kbd>EXE</kbd>. Then **PROG**, **EDIT** `RPBOOT`, and <kbd>MODE</kbd>, **TRAN** to translate it. You only do this once.
 4. **PROG**, **RUN** `RPBOOT`. Choose the pack to copy the program to and watch the progress bar until it says, for example, `NOW RUN B:C4`.

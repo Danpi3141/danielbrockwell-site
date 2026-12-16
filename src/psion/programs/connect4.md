@@ -5,7 +5,7 @@ status: released
 summary: "Connect 4 against the Organiser or a friend, with a coach, on two-line and four-line screens."
 updated: 2026-11-24
 pack: 32K
-needs: "One 32K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, write the image to a 32K Datapak, or load the psion/ folder from the source + build zip with RPBOOT."
+needs: "One 32K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, write the image to a 32K Datapak, or load the Organiser files zip with RPBOOT."
 licence: MIT
 animations:
   - { src: /assets/img/psion/connect4/play-lz64.gif, alt: "Connect 4 on the four-line screen: the end of a 35-move game on a nearly full board; the Psion thinks, drops its last disc, and its winning four blink under Psion wins in 35 moves", screen: "Four-line: LZ and LZ64" }
@@ -15,9 +15,9 @@ models:
   xp:   { state: works, free: 4885 }
   la:   { state: works, free: 4885 }
   lz:   { state: works, free: 4883 }
-  lz64: { state: works, free: 4883 }
+  lz64: { state: works, hw: true, free: 4883 }
 memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to play a game and save it."
-tested_on: "the Jape emulator: CM (ROMs 2.4, 2.6, 3.3), XP (2.4, 2.6, 3.1), LA (XP 32K), LZ and LZ64, and random-key runs on all 29 Organiser ROMs it has. Real hardware checks are still to do."
+tested_on: "a real LZ64, and the Jape emulator: CM (ROMs 2.4, 2.6, 3.3), XP (2.4, 2.6, 3.1), LA (XP 32K), LZ and LZ64, and random-key runs on all 29 Organiser ROMs it has."
 files:
   - { file: connect4-1.0.1-psion.zip, kind: psion, version: "1.0.1", date: 2026-11-24 }
   - { file: connect4-1.0.1.opk, kind: build, version: "1.0.1", date: 2026-11-24 }

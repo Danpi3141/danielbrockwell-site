@@ -5,7 +5,7 @@ status: released
 summary: "Reversi on an 8 by 6 board for every Organiser II: eight levels, a coach, review, and one 16K pack."
 updated: 2026-11-24
 pack: 16K
-needs: "16,355 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, write it to a 16K or 32K Datapak, or load the psion/ folder from the source + build zip with RPBOOT."
+needs: "16,355 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, write it to a 16K or 32K Datapak, or load the Organiser files zip with RPBOOT."
 licence: MIT
 animations:
   - { src: /assets/img/psion/reversi/play-lz64.gif, alt: "Reversi on the four-line screen: the opening moves of a game, the panel showing the discs each move turns, and the Psion thinking with its progress bar before each reply", screen: "Four-line: LZ and LZ64" }
@@ -15,9 +15,9 @@ models:
   xp:   { state: works, free: 5798 }
   la:   { state: works, free: 5798 }
   lz:   { state: works, free: 5796 }
-  lz64: { state: works, free: 5796 }
+  lz64: { state: works, hw: true, free: 5796 }
 memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to play a game and save it."
-tested_on: "the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and random keys on all 29 Organiser ROMs it has. Real hardware checks are still to do."
+tested_on: "a real LZ64, and the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and random keys on all 29 Organiser ROMs it has."
 files:
   - { file: reversi-1.0.1-psion.zip, kind: psion, version: "1.0.1", date: 2026-11-24 }
   - { file: reversi-1.0.1.opk, kind: build, version: "1.0.1", date: 2026-11-24 }

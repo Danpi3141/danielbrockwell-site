@@ -5,7 +5,7 @@ status: released
 summary: "A chess engine in 6303 machine code for the four-line Organisers: eight levels, about 450 to 1950 Elo against Stockfish."
 updated: 2026-11-24
 pack: 64K
-needs: "The program uses about 55K, so it fits a 64K pack or larger. The game was designed within a 256K budget, so the pack image declares a 256K Flashpak with about 55K used: in an emulator, load it into slot B of an LZ or LZ64 and the rest of the pack stays empty. On a real Organiser, load the psion/ folder from the source + build zip with RPBOOT onto a Rampak or Flashpak of 64K or more in B: or C:."
+needs: "The program uses about 55K, so it fits a 64K pack or larger. The game was designed within a 256K budget, so the pack image declares a 256K Flashpak with about 55K used: in an emulator, load it into slot B of an LZ or LZ64 and the rest of the pack stays empty. On a real Organiser, load the Organiser files zip with RPBOOT onto a Rampak or Flashpak of 64K or more in B: or C:."
 licence: MIT
 animations:
   - { src: /assets/img/psion/chess/play-lz64.gif, alt: "Chess on the four-line screen: after 1.e4 e5 the player types G1F3 and F1C4, the Psion pauses to think and replies Nc6, then Nf6, while the view switches between the two halves of the board", screen: "Four-line: LZ and LZ64" }
@@ -14,9 +14,9 @@ models:
   xp:   { state: no }
   la:   { state: no }
   lz:   { state: works, free: 16869 }
-  lz64: { state: works, free: 16869 }
+  lz64: { state: works, hw: true, free: 16869 }
 memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to play and save. Chess picks the biggest table that still leaves room for its save file: 128 entries from 16,869, 256 from 17,771, the full 512 from 19,563 (18,117 once the save file exists). With 15,427 to 16,868 it plays without saving."
-tested_on: "the Jape emulator (LZ and LZ64). Speed checks of an earlier build on a real Organiser matched the emulator; 1.2.1 has not been run on one yet."
+tested_on: "a real LZ64, and the Jape emulator (LZ and LZ64)."
 files:
   - { file: chess-1.2.1-psion.zip, kind: psion, version: "1.2.1", date: 2026-11-24 }
   - { file: chess-1.2.1.opk, kind: build, version: "1.2.1", date: 2026-11-24 }

@@ -32,4 +32,4 @@ There are 300 hand-drawn pictures in 25 albums, from 5 by 5 up to 30 by 30, in b
 
 ## Current version
 
-Version {{ version }}, October 2026.
+Version {{ version }}, October 2026. There is no public download at the moment.

@@ -22,6 +22,7 @@ The same habit runs through all of it: understand the system, measure it, then b
 
 ## Done recently
 
+- [Phaselock](/psion/phaselock/), [Psion Spins](/psion/spins/) and [MineLZ](/psion/minelz/) for the Psion Organiser II, released December 2026.
 - [Chess](/psion/chess/) for the LZ and LZ64, released.
 - [Reversi](/psion/reversi/) on an 8 by 6 board, released.
 - [Flagstone](/android/flagstone/) and [Hatchwork](/android/hatchwork/) for Android, released.

@@ -28,6 +28,7 @@ files:
   - { file: phaselock-0.9.opk, kind: build, version: "0.9", date: 2026-11-20 }
   - { file: phaselock-0.9-source.zip, kind: source, version: "0.9", date: 2026-11-20 }
 source: false
+dated_pack: true
 screenshots:
   - { src: /assets/img/psion/phaselock/lz64-title.png, alt: "Four-line screen: PHASELOCK pixel shooter title, with the ship and two enemies, and Play, Scores, Quit", screen: Title }
   - { src: /assets/img/psion/phaselock/lz64-wave.png, alt: "Four-line screen in wave 1: the ship on the left firing, drone enemies across the lanes and scattered stars", screen: "Wave 1" }

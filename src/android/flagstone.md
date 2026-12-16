@@ -33,4 +33,4 @@ From a written spec, in versions: 1.0, then a daily puzzle and undo in 1.1, conf
 
 ## Current version
 
-Version {{ version }}, October 2026.
+Version {{ version }}, October 2026. There is no public download at the moment.
