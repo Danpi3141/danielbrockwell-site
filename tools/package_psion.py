@@ -81,11 +81,12 @@ RELEASES = {
         'run': 'LANDER',
         'title': 'Lunar Lander',
         'folder': 'Lander',
-        'version': '1.1',
-        'date': (2026, 12, 16),       # 1.0 (20 Nov) stays downloadable
+        'version': '1.1.1',
+        'date': (2026, 12, 16),       # 1.0 (20 Nov) and 1.1 (16 Dec) stay downloadable
         'dated_opk': '9 to 16',
-        'opk': 'LANDER.opk',
-        'build_cmd': 'python build.py',
+        'opk': 'LANDER-small.opk',            # the 8K pack, translated only; LANDER.opk (16K, with source) is in the zip
+        'psion_dir': 'psion-small',           # the same choice for the Organiser files
+        'build_cmd': 'python build.py --psion',
         'build_files': [],
         'models': 'LZ and LZ64',
     },
@@ -282,7 +283,7 @@ def release_txt(rel, opk_name, opk_bytes, files, commits):
         'The build',
         '  %s/%s  (%s bytes; the same file as the download %s)' % (d, rel['opk'], format(len(opk_bytes), ','), opk_name),
         '  SHA-256 %s' % sha256(opk_bytes),
-        '  %s/psion/ holds the same program as files for loading onto a pack with RPBOOT.' % d,
+        '  %s/%s/ holds the same program as files for loading onto a pack with RPBOOT.' % (d, rel.get('psion_dir', 'psion')),
         '',
         'Building it again (Python 3)',
         '  cd %s' % d,
@@ -380,13 +381,14 @@ def make(slug, rel, list_only=False):
             add(p, d)
     zip_bytes = buf.getvalue()
 
-    # the psion/ folder as committed: what an Organiser needs, loaded with RPBOOT
+    # the psion/ folder (or psion_dir) as committed: what an Organiser needs, loaded with RPBOOT
+    pdir = rel.get('psion_dir', 'psion') + '/'
     prog, _ = committed(root)
     skip = rel.get('psion_skip', set())
-    pfiles = sorted((k[len('psion/'):], v) for k, v in prog.items()
-                    if k.startswith('psion/') and k.count('/') == 1 and k not in skip)
+    pfiles = sorted((k[len(pdir):], v) for k, v in prog.items()
+                    if k.startswith(pdir) and k.count('/') == 1 and k not in skip)
     if not pfiles:
-        sys.exit('STOP: %s has no committed psion/ folder' % rel['folder'])
+        sys.exit('STOP: %s has no committed %s folder' % (rel['folder'], pdir))
     psion_name = '%s-%s-psion.zip' % (slug, v)
     psion_bytes = zip_bytes_of('%s-%s-psion/' % (slug, v), stamp, [
         ('README.txt', psion_readme(rel, [n for n, _ in pfiles]).encode('utf-8')),

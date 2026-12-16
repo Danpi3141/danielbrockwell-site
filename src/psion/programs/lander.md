@@ -4,8 +4,8 @@ category: game
 status: released
 summary: "Land on the pad with a four-step throttle and side thrusters before the fuel runs out, one pixel at a time."
 updated: 2026-12-16
-pack: 16K
-needs: "9,301 bytes: a 16K Datapak or larger. In an emulator, load the pack image into slot B of an LZ or LZ64. On a real Organiser, load the Organiser files zip with RPBOOT (about 9.2K on the pack)."
+pack: 8K
+needs: "3,734 bytes: an 8K Datapak or larger. In an emulator, load the pack image into slot B of an LZ or LZ64. On a real Organiser, load the Organiser files zip with RPBOOT."
 licence: MIT
 animations:
   - { src: /assets/img/psion/lander/play-lz64.gif, alt: "Lunar Lander: the lander crosses the terrain, brakes over the pad with the throttle and side bursts, lands, plants its flag, and the LEVEL 2 card shows score 320", screen: "Four-line: LZ and LZ64" }
@@ -16,8 +16,11 @@ models:
   lz:   { state: works, free: 1396 }
   lz64: { state: works, hw: true, free: 1396 }
 memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to play a game and save it."
-tested_on: "a real LZ64, and the Jape emulator on all 14 LZ and LZ64 ROMs it has, with the game's rules checked against a model of them on a PC."
+tested_on: "a real LZ64 (version 1.1, the same game), and the Jape emulator on all 14 LZ and LZ64 ROMs it has, with the game's rules checked against a model of them on a PC."
 files:
+  - { file: lander-1.1.1-psion.zip, kind: psion, version: "1.1.1", date: 2026-12-16 }
+  - { file: lander-1.1.1.opk, kind: build, version: "1.1.1", date: 2026-12-16 }
+  - { file: lander-1.1.1-source.zip, kind: source, version: "1.1.1", date: 2026-12-16 }
   - { file: lander-1.1-psion.zip, kind: psion, version: "1.1", date: 2026-12-16 }
   - { file: lander-1.1.opk, kind: build, version: "1.1", date: 2026-12-16 }
   - { file: lander-1.1-source.zip, kind: source, version: "1.1", date: 2026-12-16 }
@@ -30,6 +33,7 @@ screenshots:
   - { src: /assets/img/psion/lander/lz64-title.png, alt: "Four-line screen: LUNAR LANDER title with the best score and the keys for sound, help, play and quit", screen: Title }
   - { src: /assets/img/psion/lander/lz64-descent.png, alt: "Four-line screen: the lander falling over jagged terrain towards a flat pad, with fuel 482, vertical speed 19, horizontal speed 0 and throttle 1 OK on the right", screen: "Descent, with the HUD" }
 changelog:
+  - { date: 2026-12-16, version: "1.1.1", change: "Now fits an 8K pack. The game is the same; its source is no longer on the pack, and is in the source + build zip instead." }
   - { date: 2026-12-16, version: "1.1", change: "The same game in half the memory: it needs 1,396 bytes free, not 2,834, and 2.5K less of the pack. The best score that 1.0 saved is kept." }
   - { date: 2026-11-20, version: "1.0", change: "First release." }
 ---
@@ -70,5 +74,5 @@ On the title screen: <kbd>EXE</kbd> or <kbd>SPACE</kbd> plays, <kbd>S</kbd> swit
 ## Technical notes
 
 - The game is written in OPL, with a little machine code to draw the ship.
-- The pack holds nearly all of the source as well, so you can read and change it on the Organiser. A version without it, about 3.6K, is in the `psion-small` folder of the source + build zip.
+- The pack holds the translated program only, 3.6K of it. To read and change the game on the Organiser, use the version with its source (about 9.2K, so a 16K pack): it is in the source + build zip, as `LANDER.opk` and the `psion` folder.
 - The best score is kept in the file `A:LANDER`.
