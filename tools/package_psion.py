@@ -81,8 +81,9 @@ RELEASES = {
         'run': 'LANDER',
         'title': 'Lunar Lander',
         'folder': 'Lander',
-        'version': '1.0',
-        'date': (2026, 11, 20),
+        'version': '1.1',
+        'date': (2026, 12, 16),       # 1.0 (20 Nov) stays downloadable
+        'dated_opk': '9 to 16',
         'opk': 'LANDER.opk',
         'build_cmd': 'python build.py',
         'build_files': [],
@@ -287,7 +288,8 @@ def release_txt(rel, opk_name, opk_bytes, files, commits):
         '  cd %s' % d,
         '  %-26s writes %s' % (rel.get('build_cmd', 'python tools/build.py'), rel['opk']),
         '  See README.md there for the emulator, the keys and the tests.',
-    ] + (['  The pack image carries the time it was made, in bytes 11 to 16: the rest is the same.']
+    ] + (['  The pack image carries the time it was made, in bytes %s: the rest is the same.'
+          % (rel['dated_opk'] if isinstance(rel['dated_opk'], str) else '11 to 16')]
          if rel.get('dated_opk') else []) + [
         '',
         'Not in this zip',
