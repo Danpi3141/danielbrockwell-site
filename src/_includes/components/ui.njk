@@ -37,7 +37,7 @@
 {%- set s2 = p.data.screenshots | shotFor(2) %}
 {%- set s4 = p.data.screenshots | shotFor(4) %}
 {%- set t = (p.data.lcd_name or p.data.title) | upper | truncate(20, true, "") %}
-<article class="card" data-two="{{ two }}" data-four="{{ four }}">
+<article class="card" data-date="{{ p.data.updated | dateIso }}" data-two="{{ two }}" data-four="{{ four }}">
   {%- set same = first and four != "no" and (not s4 or s4.src == first.src) %}
   <div class="shot shot-all{% if same %} shot-4{% endif %}">{% if first %}{{ lcdShot(first, true) }}{% else %}{{ lcdText(["", t | center(20), "", ""], "") }}{% endif %}</div>
   <div class="shot shot-2">
@@ -61,8 +61,7 @@
   <p class="card-actions">
     <a class="button button-secondary" href="{{ p.url }}">Details<span class="sr"> about {{ p.data.title }}</span></a>
     {%- set cur = (p.data.files | onlyVersion(p.data.files | newestVersion)) if p.data.files and p.data.files.length else [] %}
-    {%- set builds = cur | filesOfKind("psion") %}
-    {%- if not builds.length %}{% set builds = cur | filesOfKind("build") %}{% endif %}
+    {%- set builds = cur | filesOfKind("build") %}
     {%- if builds.length %}
     {%- set f = builds | first %}
     <a class="button" href="{{ p.data.downloadDir }}{{ f.file }}" download>Download<span class="sr"> {{ p.data.title }} {{ f.version }}</span></a>
@@ -76,8 +75,19 @@
 {%- if list and list.length %}<p class="proof small">Source: {% for l in list %}<a href="{{ l.url }}">{{ l.label }}</a>{% if not loop.last %}, {% endif %}{% endfor %}</p>{% endif -%}
 {%- endmacro %}
 
+{#- The Sort by buttons: A to Z (how the lists are built) or newest first. assets/js/sort.js does
+    it for every list marked data-sort; without scripts the buttons are hidden. -#}
+{% macro sortBy() -%}
+<fieldset class="screen-filter sort-by">
+  <legend>Sort by</legend>
+  <input class="sr" type="radio" name="sort" id="sort-az" value="az" checked><label for="sort-az">A to Z</label>
+  <input class="sr" type="radio" name="sort" id="sort-new" value="new"><label for="sort-new">Newest</label>
+</fieldset>
+<script type="module" src="/assets/js/sort.js"></script>
+{%- endmacro %}
+
 {% macro projectCard(p) -%}
-<article class="card">
+<article class="card" data-date="{{ p.data.updated | dateIso }}">
   {%- if p.data.screenshots and p.data.screenshots.length %}
   {%- set sz = p.data.screenshots[0].src | pngSize %}
   {%- set k = p.data.screenshots[0].scale or 1 %}
@@ -119,8 +129,8 @@
 </li>
 {%- endmacro %}
 
-{#- The download box: the newest version's Organiser files (or, without them, the build), then the
-    other files of that version, then older versions -#}
+{#- The download box: the newest version's build (the pack image, or the APK), then the other files
+    of that version, then older versions -#}
 {% macro downloadBox(d) -%}
 <section class="download-box" aria-labelledby="dl-h">
   <h2 id="dl-h">Download</h2>
@@ -135,8 +145,8 @@
   {%- if d.files and d.files.length %}
   {%- set newest = d.files | newestVersion %}
   {%- set cur = d.files | onlyVersion(newest) %}
-  {%- set main = (cur | filesOfKind("psion") | first) or (cur | filesOfKind("build") | first) %}
-  {{ fileRow(main, d.downloadDir, "Organiser files (zip)" if main.kind == "psion" else (d.buildLabel or "Build: pack image"), "Download") }}
+  {%- set main = cur | mainFirst | first %}
+  {{ fileRow(main, d.downloadDir, d.buildLabel or "Pack image (.opk), for emulators and pack writers", "Download") }}
   {% if d.needs %}<p class="dl-needs">{{ d.needs }}</p>{% endif %}
   {%- set alts = [] %}
   {%- for f in cur %}{% if f.file != main.file %}{% set alts = (alts | concat(f)) %}{% endif %}{% endfor %}
@@ -144,7 +154,7 @@
   <h3 class="dl-also">Also</h3>
   <ul class="dl-alts">
     {%- for f in alts %}
-    {{ fileAlt(f, d.downloadDir, "Pack image (.opk), for emulators and pack writers" if f.kind == "build" else ("Source + build (zip)" if f.kind == "source" else "Organiser files (zip)")) }}
+    {{ fileAlt(f, d.downloadDir, "Source + build (zip)" if f.kind == "source" else "Organiser files (zip), for a real Organiser") }}
     {%- endfor %}
   </ul>
   {%- endif %}

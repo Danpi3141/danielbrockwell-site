@@ -75,9 +75,8 @@ function check(item, kind) {
   if (errs.length) throw new Error(`Build check failed for ${where}:\n  ${errs.join('\n  ')}`);
 }
 
-const statusRank = (s) => STATUSES.indexOf(s);
-const byStatusThenNewest = (a, b) =>
-  statusRank(a.data.status) - statusRank(b.data.status) || b.data.updated - a.data.updated || a.data.title.localeCompare(b.data.title);
+// the lists run A to Z (assets/js/sort.js can show the newest first)
+const byTitle = (a, b) => a.data.title.localeCompare(b.data.title, 'en', { numeric: true });
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ 'src/assets': 'assets' });
@@ -87,8 +86,10 @@ export default function (eleventyConfig) {
   // the header and its links show with the first bytes of the page), and so does the small script
   // that puts back a light/dark choice before anything is drawn. The content security policy allows
   // exactly those two blocks by their hashes: src/_headers has placeholders, written out here.
+  // The stylesheet goes in without its comments and spare spaces (they count against each page's 64 KB).
   const inline = (rel) => () => {
-    const text = fs.readFileSync(path.join(SRC, rel), 'utf8');
+    let text = fs.readFileSync(path.join(SRC, rel), 'utf8');
+    if (rel.endsWith('.css')) text = text.replace(/\/\*[^]*?\*\//g, '').replace(/\s+/g, ' ').replace(/ ?([{};,]) ?/g, '$1').replace(/([a-z-]): /g, '$1:').trim();
     return { text, hash: crypto.createHash('sha256').update(text, 'utf8').digest('base64') };
   };
   const siteCss = inline('assets/css/site.css'), themeJs = inline('assets/js/theme.js');
@@ -116,12 +117,12 @@ export default function (eleventyConfig) {
   eleventyConfig.addCollection('programs', (api) => {
     const all = api.getFilteredByGlob('src/psion/programs/*.md');
     all.forEach((i) => check(i, 'program'));
-    return all.filter((i) => visible(i.data)).sort(byStatusThenNewest);
+    return all.filter((i) => visible(i.data)).sort(byTitle);
   });
   eleventyConfig.addCollection('projects', (api) => {
     const all = api.getFilteredByGlob(['src/android/*.md', 'src/personal/*.md']);
     all.forEach((i) => check(i, 'project'));
-    return all.filter((i) => visible(i.data)).sort(byStatusThenNewest);
+    return all.filter((i) => visible(i.data)).sort(byTitle);
   });
   eleventyConfig.addCollection('latest', (api) =>
     api.getFilteredByGlob(['src/psion/programs/*.md', 'src/android/*.md', 'src/personal/*.md'])
@@ -148,6 +149,9 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('bySection', (items, s) => (items || []).filter((i) => i.data.section === s));
   eleventyConfig.addFilter('withFiles', (items) => (items || []).filter((i) => (i.data.files || []).length));
   eleventyConfig.addFilter('filesOfKind', (files, k) => (files || []).filter((f) => (f.kind || 'build') === k));
+  // one version's files, the main download (the pack image, or the APK) first
+  const KIND_ORDER = ['build', 'psion', 'source'];
+  eleventyConfig.addFilter('mainFirst', (files) => [...(files || [])].sort((a, b) => KIND_ORDER.indexOf(a.kind || 'build') - KIND_ORDER.indexOf(b.kind || 'build')));
   eleventyConfig.addFilter('newestVersion', (files) => {
     const v = (files || []).map((f) => String(f.version));
     return v.sort((a, b) => b.localeCompare(a, 'en', { numeric: true }))[0];

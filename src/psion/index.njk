@@ -25,9 +25,11 @@ description: "Games and utilities for the Psion Organiser II: pack images to dow
     <input class="sr" type="radio" name="screen" id="scr-4" value="4"><label for="scr-4">Four-line <span class="small">LZ, LZ64</span></label>
   </fieldset>
 
+  {{ ui.sortBy() }}
+
   {%- for g in [["games", "Games", "game"], ["utilities", "Utilities", "utility"]] %}
   <h2 id="{{ g[0] }}">{{ g[1] }}</h2>
-  <div class="grid">
+  <div class="grid" data-sort>
     {%- for p in collections.programs | byCategory(g[2]) %}
     {{ ui.programCard(p, models_list) }}
     {%- endfor %}
@@ -37,18 +39,18 @@ description: "Games and utilities for the Psion Organiser II: pack images to dow
   <hr class="rule">
   <h2 id="all-downloads">All downloads</h2>
   <p class="small">Each program's page has the exact byte counts and SHA-256 checksums.</p>
-  <ul class="dl-list">
+  <ul class="dl-list" data-sort>
     {%- for p in collections.programs | withFiles %}
     {%- set newest = p.data.files | newestVersion %}
-    <li class="dl-item" data-two="{{ p.data.models | screenSupport(2) }}" data-four="{{ p.data.models | screenSupport(4) }}">
+    <li class="dl-item" data-date="{{ p.data.updated | dateIso }}" data-two="{{ p.data.models | screenSupport(2) }}" data-four="{{ p.data.models | screenSupport(4) }}">
       <div class="dl-what">
         <p class="dl-name"><a href="{{ p.url }}">{{ p.data.title }}</a> <span class="mono small">{{ newest }}</span></p>
         <p class="small">{{ p.data.models | modelsText(models_list) }}{% if p.data.pack %} · {{ p.data.pack }} pack{% endif %} · {% for f in p.data.files %}{% if loop.first %}<time datetime="{{ f.date | dateIso }}">{{ f.date | dateShort }}</time>{% endif %}{% endfor %}</p>
       </div>
       <div class="dl-links">
-        {%- for f in p.data.files %}{% if f.version == newest %}
+        {%- for f in p.data.files | onlyVersion(newest) | mainFirst %}
         <a class="chip" href="{{ p.data.downloadDir }}{{ f.file }}" download>{{ "Source" if f.kind == "source" else (".opk" if f.kind == "build" else "Organiser files") }}<span class="chip-size">{{ (p.data.downloadDir + f.file) | fileSize | humanSize }}</span><span class="sr">: {{ p.data.title }}</span></a>
-        {%- endif %}{% endfor %}
+        {%- endfor %}
       </div>
     </li>
     {%- endfor %}

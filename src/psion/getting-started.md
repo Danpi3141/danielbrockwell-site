@@ -5,9 +5,9 @@ section: psion
 description: "How to load a Psion Organiser II program onto a real Organiser from its Organiser files zip, or run it in an emulator."
 ---
 
-Each program's main download is its **Organiser files** zip: the program's translated procedures (`.OB3`) and a loader, **RPBOOT**, which copies them onto a pack over a Comms Link. This is the way to put a program on a real Organiser.
+Each program's main download is its **pack image** (`.opk`): a copy of a whole pack, for emulators and pack writers.
 
-Two other downloads sit beside it: the **pack image** (`.opk`), a copy of a whole pack for emulators and pack writers, and the **source + build** zip, for reading the code or building it again.
+Two other downloads sit below it. The **Organiser files** zip puts the program on a real Organiser over a Comms Link: it holds the program's translated procedures (`.OB3`) and a loader, **RPBOOT**, which copies them onto a pack. The **source + build** zip is for reading the code or building it again.
 
 ## What you need
 
