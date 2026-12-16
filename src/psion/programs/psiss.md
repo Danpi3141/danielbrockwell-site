@@ -8,11 +8,12 @@ pack: 16K
 needs: "16,281 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT: from a CM, XP or LA (XP 32K), use a 32K pack or larger, as loading puts an extra file on the pack."
 licence: MIT
 models:
-  cm:   { state: works, free: 4000 }
+  cm:   { state: limited, free: 4000 }
   xp:   { state: works, free: 4000 }
   la:   { state: works, free: 4000 }
   lz:   { state: works, free: 4000 }
   lz64: { state: works, hw: true, free: 4000 }
+limited_note: "On the CM, fetching the orbit over the Comms Link is a separate program, PSGET, on the same pack. Everything else is the same."
 memory_note: "Free memory as the Organiser's FREE reports it, measured in the emulator: enough for a week's visible passes. Each extra pass takes about 20 bytes. If the memory fills up, PSISS shows the passes it has found so far."
 tested_on: "a real LZ64, and the Jape emulator on all 29 Organiser ROMs it has. Its forecasts line up with other space station apps."
 screenshots:
@@ -68,6 +69,7 @@ PSISS needs the station's latest orbit: nine numbers. The Organiser files zip ha
 
 - **To type them in:** run `python psiss_send.py --print` on the PC. It shows the nine numbers. On the Organiser, choose **Elements**, then **Type**.
 - **To send them:** stop Psi2Win and run `python psiss_send.py`. On the Organiser, choose **Elements**, then **Link**. This needs the `pyserial` package, which `pip install pyserial` adds.
+- **To send them to a CM:** a CM has too little memory to run PSISS with the Comms Link fitted, so a small program on the same pack, PSGET, fetches them instead. Run `python psiss_send.py` on the PC and `B:PSGET` on the Organiser. Then switch off, take the Comms Link off and start PSISS: it finds the new numbers and asks about them.
 
 ## Using it
 
@@ -79,8 +81,6 @@ The main menu has Passes, Forecast, Elements, Place, Options and Help.
 4. **Passes** shows the last forecast again. <kbd>UP</kbd> and <kbd>DOWN</kbd> move from pass to pass. On a two-line screen, <kbd>LEFT</kbd> and <kbd>RIGHT</kbd> show the rest of a pass.
 
 **Options** sets how many days to look ahead, the lowest height worth listing, and whether to list every pass or only the ones you can see. It also sets how many hours your clock is ahead of UTC; an LZ or LZ64 works that out for itself.
-
-A CM has too little memory to run PSISS with the Comms Link fitted. There, a small program on the same pack, PSGET, fetches the orbit first. Then take the Comms Link off and start PSISS.
 
 ## How good the times are
 
