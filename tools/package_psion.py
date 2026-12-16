@@ -103,8 +103,8 @@ RELEASES = {
         'run': 'PHASE',
         'title': 'Phaselock',
         'folder': 'Phaselock',
-        'version': '0.9.1',
-        'date': (2026, 11, 25),        # 0.9 (20 Nov) stays downloadable
+        'version': '1.0',
+        'date': (2026, 12, 15),       # 0.9 (20 Nov) and 0.9.1 (25 Nov) stay downloadable
         'opk': 'PHASE.opk',
         'build_cmd': 'python build.py',
         'build_files': [],
