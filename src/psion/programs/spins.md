@@ -5,7 +5,7 @@ status: released
 summary: "A five-reel Christmas slot machine for play-money credits, with Santa, carols in two parts, and an advent calendar."
 updated: 2026-12-16
 pack: 32K
-needs: "27,958 bytes: one 32K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
+needs: "27,529 bytes: one 32K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
 licence: MIT
 animations:
   - { src: /assets/img/psion/spins/play-lz64.gif, alt: "Psion Spins on the four-line screen: one spin of the five reels, Santa walks across saying HO HO HO!, then the winning lines add up to 84 credits", screen: "Four-line: LZ and LZ64" }
@@ -19,7 +19,9 @@ models:
 memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to play a game and save it."
 tested_on: "a real Organiser, and the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and a spin with Santa on all 29 Organiser ROMs it has."
 files:
-  - { file: spins-1.0-psion.zip, kind: psion, version: "1.0", date: 2026-12-16 }
+  - { file: spins-1.0.1-psion.zip, kind: psion, version: "1.0.1", date: 2026-12-16 }
+  - { file: spins-1.0.1.opk, kind: build, version: "1.0.1", date: 2026-12-16 }
+  - { file: spins-1.0.1-source.zip, kind: source, version: "1.0.1", date: 2026-12-16 }
   - { file: spins-1.0.opk, kind: build, version: "1.0", date: 2026-12-16 }
   - { file: spins-1.0-source.zip, kind: source, version: "1.0", date: 2026-12-16 }
   - { file: spins-0.9.5-psion.zip, kind: psion, version: "0.9.5", date: 2026-11-25 }
@@ -46,6 +48,7 @@ screenshots:
   - { src: /assets/img/psion/spins/lz64-santa.png, alt: "Four-line screen: Santa walking across the reels, credits 980, bet 20", screen: "Santa's walk" }
   - { src: /assets/img/psion/spins/cm-reels.png, alt: "Two-line screen: five reels by two rows, 1000 credits, bet 20", screen: "Two-line: CM, XP and LA (XP 32K)", lines: 2 }
 changelog:
+  - { date: 2026-12-16, version: "1.0.1", change: "Corrects the Organiser files zip. The one for version 1.0 held version 0.9.5 by mistake, so if you loaded 1.0 over a Comms Link, load this one. The 1.0 pack image was right. The pack is also 429 bytes smaller, without its OPL source. The game is the same as 1.0." }
   - { date: 2026-12-16, version: "1.0", change: "Released, after play on a real Organiser and a fresh review of all the code with new tests. Credits: after New player, G no longer gambles the last player's win; replaying the advent scene no longer gives free spins. Keys: the key that skips a scene no longer starts a spin as well; any key stops autoplay; Until Xmas ends with the Xmas Spins; ON backs out of the gamble. Screen: the advent day reads right, and the win counts up on two lines. Sound: footsteps are heard, Soft is in tune, and O Christmas Tree plays to its end. New player keeps the settings. Pulling the pack out while it is being read no longer crashes the Organiser. Spins start sooner. It needs 65 more bytes of memory; a game saved by an earlier version carries on." }
   - { date: 2026-11-25, version: "0.9.5", change: "After an alarm rings, the game puts its own screen back within a second or so. Before, the screen stayed blank or garbled. It needs 7 more bytes of memory." }
   - { date: 2026-11-24, version: "0.9.4", change: "Two versions can share the Organiser, one on each pack: the game only uses its own files. Before, it could load the other version's files." }

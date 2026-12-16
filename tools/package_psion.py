@@ -58,8 +58,8 @@ RELEASES = {
         'psion_skip': {'psion/C4g2.odb'},     # a game exported while testing
         'title': 'Connect 4',
         'folder': 'Connect4',
-        'version': '1.0.1',
-        'date': (2026, 11, 24),        # 1.0 (21 Nov) stays downloadable
+        'version': '1.0.2',
+        'date': (2026, 12, 16),        # 1.0 (21 Nov) and 1.0.1 (24 Nov) stay downloadable
         'opk': 'build/game/C4.opk',
         'build_files': ['build/game/C4.opk', 'build/game/C4.opl', 'build/game/C4G.opl',
                         'build/game/budget.txt'],
@@ -94,10 +94,12 @@ RELEASES = {
         'run': 'RAMPART',
         'title': 'Rampart',
         'folder': 'Rampart',
-        'version': '1.0',
-        'date': (2026, 11, 20),
-        'opk': 'RAMPART.opk',
-        'build_cmd': 'python build.py',
+        'version': '1.0.1',
+        'date': (2026, 12, 16),       # 1.0 (20 Nov) stays downloadable
+        'dated_opk': '9 to 16',
+        'opk': 'RAMPART-small.opk',           # the 16K pack, translated only; RAMPART.opk (32K, with source) is in the zip
+        'psion_dir': 'psion-small',           # the same choice for the Organiser files
+        'build_cmd': 'python build.py --psion',
         'build_files': [],
         'models': 'LZ and LZ64',
     },
@@ -116,8 +118,8 @@ RELEASES = {
         'run': 'SANTA',
         'title': 'Psion Spins',
         'folder': 'Spins',
-        'version': '1.0',
-        'date': (2026, 12, 16),
+        'version': '1.0.1',
+        'date': (2026, 12, 16),        # (1.0's Organiser files were 0.9.5's by mistake: check_same stops that now)
         'opk': 'build/game/SPINS.opk',
         'build_files': [],
         'models': 'CM, XP, LA, LZ and LZ64',
@@ -126,8 +128,8 @@ RELEASES = {
         'run': 'TFA',
         'title': 'Psion 2FA',
         'folder': 'TFA',
-        'version': '0.9.2',
-        'date': (2026, 11, 24),        # 0.9 (23 Nov) and 0.9.1 (24 Nov) stay downloadable
+        'version': '0.9.3',
+        'date': (2026, 12, 16),        # 0.9 (23 Nov), 0.9.1 and 0.9.2 (24 Nov) stay downloadable
         'opk': 'build/game/TFA.opk',          # committed in the repo, with the launchers
         'build_files': [],
         'models': 'CM, XP, LA (XP 32K), LZ and LZ64',
@@ -390,6 +392,43 @@ def zip_bytes_of(top, stamp, entries):
     return buf.getvalue()
 
 
+def pack_code(opk):
+    """{name: (object code, bytes of OPL source)} for the procedures in a pack image."""
+    d, p, name, out = opk[6:], 10, None, {}
+    word = lambda b, i: b[i] << 8 | b[i + 1]
+    while p + 1 < len(d) and d[p] != 0xFF:
+        if d[p] == 2 and d[p + 1] & 0x7F == 0:
+            n = word(d, p + 2)
+            if name:
+                out[name] = split_code(d[p + 4:p + 4 + n])
+            name, p = None, p + 4 + n
+        else:
+            name = d[p + 2:p + 10].decode('latin-1').strip() if d[p + 1] == 0x83 else None
+            p += 2 + d[p]
+    return out
+
+
+def split_code(block):
+    n = block[0] << 8 | block[1]
+    rest = block[2 + n:]
+    return block[2:2 + n], (rest[0] << 8 | rest[1]) if len(rest) >= 2 else 0
+
+
+def check_same(what, opk, pfiles):
+    """The pack image and the Organiser files must hold the same program, and no OPL source."""
+    key = lambda s: re.sub('[%$_]', '?', s.upper())      # the PC's file names have _ for % (and $ as it is)
+    pack = {key(k): v for k, v in pack_code(opk).items()}
+    loose = {key(os.path.basename(k)[:-4]): split_code(v[6:]) for k, v in pfiles
+             if k.lower().endswith('.ob3') and not k.upper().startswith('RPLOAD')}
+    bad = sorted(k for k in set(pack) | set(loose) if pack.get(k, (0,))[0] != loose.get(k, (1,))[0])
+    if bad:
+        sys.exit('STOP: %s: the Organiser files are not the same build as the pack image (%s). Make them '
+                 'again (--psion) and commit them.' % (what, ', '.join(bad)))
+    src = sorted(k for d in (pack, loose) for k, v in d.items() if v[1])
+    if src:
+        sys.exit('STOP: %s: OPL source is still inside %s; the source zip is the place for it.' % (what, ', '.join(src)))
+
+
 def make(slug, rel, list_only=False):
     root = os.path.join(PROGRAMS, rel['folder'])
     v = rel['version']
@@ -432,6 +471,7 @@ def make(slug, rel, list_only=False):
                     if k.startswith(pdir) and k.count('/') == 1 and k not in skip)
     if not pfiles:
         sys.exit('STOP: %s has no committed %s folder' % (rel['folder'], pdir))
+    check_same('%s %s' % (slug, v), opk_bytes, pfiles)
     # files for the PC that go beside them: {path in the zip: path in the repo}
     pfiles += sorted((k, prog[p]) for k, p in rel.get('psion_extra', {}).items())
     psion_name = '%s-%s-psion.zip' % (slug, v)

@@ -3,7 +3,7 @@ title: Connect 4
 category: game
 status: released
 summary: "Connect 4 against the Organiser or a friend, with a coach, on two-line and four-line screens."
-updated: 2026-11-24
+updated: 2026-12-16
 pack: 32K
 needs: "One 32K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, write the image to a 32K Datapak, or load the Organiser files zip with RPBOOT."
 licence: MIT
@@ -19,6 +19,9 @@ models:
 memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to play a game and save it."
 tested_on: "a real LZ64, and the Jape emulator: CM (ROMs 2.4, 2.6, 3.3), XP (2.4, 2.6, 3.1), LA (XP 32K), LZ and LZ64, and random-key runs on all 29 Organiser ROMs it has."
 files:
+  - { file: connect4-1.0.2-psion.zip, kind: psion, version: "1.0.2", date: 2026-12-16 }
+  - { file: connect4-1.0.2.opk, kind: build, version: "1.0.2", date: 2026-12-16 }
+  - { file: connect4-1.0.2-source.zip, kind: source, version: "1.0.2", date: 2026-12-16 }
   - { file: connect4-1.0.1-psion.zip, kind: psion, version: "1.0.1", date: 2026-11-24 }
   - { file: connect4-1.0.1.opk, kind: build, version: "1.0.1", date: 2026-11-24 }
   - { file: connect4-1.0.1-source.zip, kind: source, version: "1.0.1", date: 2026-11-24 }
@@ -31,6 +34,7 @@ screenshots:
   - { src: /assets/img/psion/connect4/cm-four.png, alt: "Two-line screen: the whole board drawn in custom characters, with the result beside it", screen: "Two-line: CM, XP and LA (XP 32K)", lines: 2 }
   - { src: /assets/img/psion/connect4/lz64-review.png, alt: "Four-line screen in review: Hollow's move in column 4, move 10 of 10", screen: Review }
 changelog:
+  - { date: 2026-12-16, version: "1.0.2", change: "The last of the OPL source is off the pack, which makes it 413 bytes smaller. The game is the same." }
   - { date: 2026-11-24, version: "1.0.1", change: "Two versions can share the Organiser, one on each pack: the game only uses its own files. Before, it could load the other version's files. It needs 8 more bytes of memory." }
   - { date: 2026-11-21, version: "1.0", change: "First release." }
 ---

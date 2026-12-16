@@ -4,9 +4,9 @@ lcd_name: Psion 2FA
 category: utility
 status: experimental
 summary: "A two-factor authenticator: the six-digit sign-in codes (TOTP) that phone apps show, on any Organiser II."
-updated: 2026-11-28
+updated: 2026-12-16
 pack: 16K
-needs: "11,643 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
+needs: "11,073 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
 licence: MIT
 download_warning:
   title: "Important: experimental software"
@@ -31,6 +31,9 @@ screenshots:
   - { src: /assets/img/psion/2fa/lz64-key.png, alt: "Four-line screen: adding an account named GITHUB, its 16-character key typed in groups of four", screen: "Adding an account" }
   - { src: /assets/img/psion/2fa/lz64-check.png, alt: "Four-line screen: the current and next codes for GITHUB, and the question Same as phone? Y/N", screen: "Checking against a phone" }
 files:
+  - { file: 2fa-0.9.3-psion.zip, kind: psion, version: "0.9.3", date: 2026-12-16 }
+  - { file: 2fa-0.9.3.opk, kind: build, version: "0.9.3", date: 2026-12-16 }
+  - { file: 2fa-0.9.3-source.zip, kind: source, version: "0.9.3", date: 2026-12-16 }
   - { file: 2fa-0.9.2-psion.zip, kind: psion, version: "0.9.2", date: 2026-11-24 }
   - { file: 2fa-0.9.2.opk, kind: build, version: "0.9.2", date: 2026-11-24 }
   - { file: 2fa-0.9.2-source.zip, kind: source, version: "0.9.2", date: 2026-11-24 }
@@ -42,6 +45,7 @@ files:
   - { file: 2fa-0.9-source.zip, kind: source, version: "0.9", date: 2026-11-23 }
 source: false
 changelog:
+  - { date: 2026-12-16, version: "0.9.3", change: "The last of the OPL source is off the pack, which makes it 570 bytes smaller. The program is the same." }
   - { date: 2026-11-24, version: "0.9.2", change: "Two versions can share the Organiser, one on each pack: TFA only uses its own files. Before, with 0.9 on one pack and 0.9.1 on another, it could stop with TFA ERROR 3." }
   - { date: 2026-11-24, version: "0.9.1", change: "Leaving with ON/CLEAR goes straight back to the Organiser's menu. Before, holding the key for more than about a quarter of a second left a blank screen (a pattern on the LZ) until another key was pressed. It needs 4 more bytes of memory." }
   - { date: 2026-11-23, version: "0.9", change: "Working build: the whole first version, tested in the emulator on every model and all 29 Organiser ROMs. Real hardware still to come." }
