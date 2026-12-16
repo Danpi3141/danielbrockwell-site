@@ -167,13 +167,24 @@ RELEASES = {
         'run': 'QSUMS',
         'title': 'Quick Sums (QSUMS)',
         'folder': 'QSUMS',
-        'version': '0.9.4',
+        'version': '0.9.5',
         'date': (2026, 12, 16),
         'opk': 'dist/QSUMS.opk',              # committed in the repo
         'build_files': [],
         'skip': ('old/',),                    # the unused first draft
         'models': 'CM, XP, LA (XP 32K), LZ and LZ64',
         'dated_opk': True,
+        'source_note': [
+            'New in 0.9.5',
+            '  "You beat" is worked out by a formula, 100 / (1 + EXP((17.9 - total) / 4.4)), not looked',
+            '  up in a table: 12 points off a website do not justify the table\'s precision, and the',
+            '  formula is smaller and easier to change. It is never more than 2.1 points from the table,',
+            '  and stops at 99.9%.',
+            '  The pack is 7,806 bytes of 8,192 (0.9.4: 7,955), so the program and the list of files that',
+            '  RPLOADCM puts on the pack now fit a blank 8K Datapak together, at 8,101 bytes. In the',
+            '  emulator that loads and plays on a CM, XP and LA. It has not been tried on a real CM yet,',
+            '  so for those models a 16K pack or larger is still the advice.',
+        ],
         'psion_note': [
             'Which pack: from an LZ or LZ64 it fits an 8K Datapak. On a CM, XP or LA choose a 16K',
             'pack or larger, because the loader puts its list of files on the pack as well.',
@@ -300,7 +311,7 @@ def release_txt(rel, opk_name, opk_bytes, files, commits):
         "  as the program repo's .gitignore says.",
     ] + (['  Also left out: %s' % ', '.join(rel['skip'])] if rel.get('skip') else []) + [
         '',
-    ] + ([SCRUB_NOTE, ''] if commits.get('scrubbed') else []) + [
+    ] + ([*rel['source_note'], ''] if rel.get('source_note') else []) + ([SCRUB_NOTE, ''] if commits.get('scrubbed') else []) + [
         '%d files.' % (len(files) + 2),
         '',
     ]
