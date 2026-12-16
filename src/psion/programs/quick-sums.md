@@ -5,7 +5,7 @@ status: working-build
 summary: "Mental arithmetic for every Organiser II: 30 seconds of quick sums, and nine-step chains against a stopwatch."
 updated: 2026-12-16
 pack: 8K
-needs: "7,839 bytes: one 8K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT: from a CM, XP or LA (XP 32K), use a 16K pack or larger, as loading puts an extra file on the pack."
+needs: "7,839 bytes: one 8K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT. Start with a blank pack."
 licence: MIT
 animations:
   - { src: /assets/img/psion/quick-sums/play-lz64.gif, alt: "A run of Sums on the four-line screen: each sum goes as soon as its answer is typed, the time counts down from 30, and the report says Total 20, new best, You beat 61.7%, slowest sum 5 + 6 = 11, 3.2 seconds", caption: "Sums, four-line: LZ and LZ64 (2× speed)" }
@@ -71,7 +71,7 @@ Sums is modelled on the website [Speedsums](https://speedsums.com/), and Chain o
 ## Install
 
 1. Download the **Organiser files** zip and unzip it.
-2. Serve the folder with Psi2Win and run `RPBOOT` on the Organiser: it copies the program onto a pack. From an LZ or LZ64, an 8K pack is enough. From a CM, XP or LA (XP 32K), use a 16K pack or larger, as loading puts an extra file on the pack. [Getting started](/psion/getting-started/) has the steps.
+2. Serve the folder with Psi2Win and run `RPBOOT` on the Organiser: it copies the program onto a pack. An 8K pack is enough, but it must be blank. If a load stops partway, blank the pack before you try again. [Getting started](/psion/getting-started/) has the steps.
 3. On a CM, unplug the Comms Link and press <kbd>ON/CLEAR</kbd> at the main menu before playing, or Chain won't have enough memory.
 4. **Prog**, **Run**, type `B:QSUMS` (or the pack you chose) and press <kbd>EXE</kbd>.
 
@@ -113,6 +113,7 @@ Version 0.9.6 is a working build. Everything planned is in. Version 0.9.1 was ru
 ## Technical notes
 
 - Written entirely in OPL, the Organiser's own language. It fits an 8K pack, with 353 bytes to spare.
+- Loading from a CM, XP or LA (XP 32K) also puts a list of the files on the pack. The list is deleted at the end, but on a Datapak its 293 bytes stay used, which leaves 60. An LZ or LZ64 keeps the list in `A:` instead.
 - One program runs on every model, and uses all four lines on an LZ or LZ64.
 - Only what is needed is in memory at any moment. The menu leaves when a game starts, and a Sums run and its report are separate procedures, loaded in turn. The most OPL's stack holds is 2,551 bytes, while an Advanced chain is built for two players (0.9.3: 3,046).
 - "You beat" is two curves fitted to 13 results from Speedsums. Up to 37 sums it is logistic, 100 / (1 + EXP((17.9 - total) / 4.4)), where 17.9 is the score that beats half the players. From 38 it is 99.9 - EXP(23.5 - total / 1.6), which gives the website's own figures for 38 to 41 to one decimal place, and 99.9% from 43. Up to 0.9.4 it was a table with straight lines between the points; the curves are never more than 2.1 points from it, and are 116 bytes smaller. EXP is slow on an Organiser, so the report appears 0.17 seconds later.

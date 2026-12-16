@@ -183,13 +183,12 @@ RELEASES = {
             '  100 / (1 + EXP((17.9 - total) / 4.4)), as in 0.9.5, which replaced a table of 12 points:',
             '  they did not justify the table\'s precision, and a formula is smaller and easier to change.',
             '  The pack is 7,839 bytes of 8,192 (0.9.4: 7,955), so the program and the list of files that',
-            '  RPLOADCM puts on the pack fit a blank 8K Datapak together, at 8,134 bytes. In the emulator',
-            '  that loads and plays on a CM, XP and LA. It has not been tried on a real CM yet, so for',
-            '  those models a 16K pack or larger is still the advice.',
+            '  RPLOADCM puts on the pack (293 bytes) fit a blank 8K Datapak together, at 8,132 bytes.',
         ],
         'psion_note': [
-            'Which pack: from an LZ or LZ64 it fits an 8K Datapak. On a CM, XP or LA choose a 16K',
-            'pack or larger, because the loader puts its list of files on the pack as well.',
+            # (the 0.9.6 zips, made before this changed, still say 16K for a CM, XP or LA)
+            'Which pack: a blank 8K Datapak is enough on every model. If a load stops partway, blank',
+            'the pack before you try again.',
             'On a CM, take the Comms Link off and press ON/CLEAR at the main menu before playing:',
             'its software leaves too little memory for the Chain games.',
         ],
