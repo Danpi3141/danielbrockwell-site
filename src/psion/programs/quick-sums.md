@@ -111,3 +111,8 @@ Version 0.9.4 is a working build. Everything planned is in. Version 0.9.1 was ru
 - A 30-second game is timed to within 0.15 seconds.
 - Everyone gets the same daily chain, even on an older Organiser whose clock has been set back 28 years to get round its year 2000 problem.
 - All 692,043 possible chains were checked on a PC.
+- The clock is the operating system's frame counter, one byte at `$20CC` that goes up 20 times a second. Counting loops between changes of `SECOND` was tried first, but loops take longer when a key is pressed: it made a 5.4-second sum 6.3 seconds.
+- A chain is made from its number, the seed. Each random number is the last one times 3,125, keeping the remainder after dividing by 999,983, so the same seed gives the same chain everywhere.
+- Multiplying is quicker than dividing on the Organiser, 8 ms against 25 ms. So the game multiplies by 1/999,983, rounded to the Organiser's 12 digits. A PC program tried every possible value and found the rounding never changes a chain.
+- An Advanced chain takes about 4 seconds to build, about 60 ms for each random number. The start number is shown at once, and the steps are built while you read it.
+- The procedures have shorter names on the Organiser than in the source, because every call and every use of a shared value stores the name.

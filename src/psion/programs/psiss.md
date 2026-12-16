@@ -68,6 +68,12 @@ Version 0.12.0 (15 December) has everything that was planned, and works on every
 
 ## Technical notes
 
-- The first version was written entirely in OPL and took 4 to 5 minutes to search a week. The search is now machine code.
+- The first version was written entirely in OPL and took 4 to 5 minutes to search a week. The search and the pass screens are now machine code, and OPL does the rest.
+- The search uses 32-bit fixed-point numbers instead of OPL's floating point. Its angles wrap round by themselves, like a clock.
+- The sums are written as formulas, and a compiler on the PC turns them into lists of one- and two-byte operations: 1,165 bytes to set up and 1,089 to search. A small interpreter on the Organiser runs the lists, with hand-written 6303 code for the parts that run most.
+- For each trip round the Earth it asks the cheapest question first. One angle, between the place and the plane of the orbit, rules out most trips. The closest approach is then worked out directly, with no stepping along the orbit. If only visible passes are wanted, trips in daylight or wholly in shadow are dropped before the full sums.
+- The set-up and the search use the same memory, one after the other. The search's code stays on the pack until it is needed, and is then read over the top of the set-up.
+- Each pass found is stored in 20 bytes, and the text of its whole screen is made from them in about 30 ms.
+- A copy of the search on a PC gives exactly the same answers, to the last bit. On the PC, 6,030 passes at random places and dates were compared with a plain search that looks every 20 seconds: none was missed, none was invented, and the largest error in a time was 1.4 seconds.
 - It fits a 16K Datapak, with about 100 bytes to spare.
 - A two-line Organiser's clock cannot hold a year after 1999. PSISS takes the true year from the orbit numbers.

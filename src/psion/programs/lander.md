@@ -73,6 +73,12 @@ On the title screen: <kbd>EXE</kbd> or <kbd>SPACE</kbd> plays, <kbd>S</kbd> swit
 
 ## Technical notes
 
-- The game is written in OPL, with a little machine code to draw the ship.
+- The game is nine OPL procedures and 183 bytes of 6303 machine code, which draw the ship.
+- The Organiser can only print whole characters, so the ship is two user-defined characters (UDGs), rebuilt five times a second with the ship and its flame drawn over whatever terrain is behind it. That is how it moves down one pixel at a time. A draw takes 8 ms; the two long OPL `UDG` lines it replaced took 22 ms.
+- What is behind the ship comes from the operating system's own copy of the screen, 80 bytes at `$262C`. It is at that address in all 14 LZ and LZ64 ROMs tested, so the game needs no copy of its own.
+- The shapes are kept as ordinary text. The display uses only the low 5 bits of each byte, so `@` is an empty row of pixels and `_` a full one.
+- The physics is all whole numbers, five ticks a second. Gravity adds 2 to the downward speed each tick, and throttle settings 0 to 3 take off 0, 1, 2 or 4, so setting 2 holds your speed. A safe landing is 24 or less downwards and 8 or less sideways.
+- OPL keeps the whole of a running procedure in memory. So the main procedure, which is always there, is only 203 bytes, and anything a flight needs just once is done in another procedure before it starts.
+- The rules were also written in Python on a PC, and flights in the emulator were compared with that tick by tick. The ship's drawing was checked pixel for pixel in 4,680 different pictures on each model.
 - The pack holds the translated program only, 3.6K of it. To read and change the game on the Organiser, use the version with its source (about 9.2K, so a 16K pack): it is in the source + build zip, as `LANDER.opk` and the `psion` folder.
 - The best score is kept in the file `A:LANDER`.
