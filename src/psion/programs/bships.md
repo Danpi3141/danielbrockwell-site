@@ -3,7 +3,7 @@ title: BSHIPS
 category: game
 status: in-development
 summary: "Battleships for two Organiser IIs joined by their Comms Links, two players on one, or the computer at three levels."
-updated: 2026-12-14
+updated: 2026-12-17
 pack: 16K
 free_label: "Free for Solo or Pass"
 free2_label: "Free for a link game"
@@ -64,9 +64,32 @@ Record keeps the games won and lost, over the link and at each level, in `A:BSHR
 
 Player 1 places their fleet, then `Pass to player 2, then press EXE` shows no sea while the Organiser changes hands. Player 2 places theirs and hands it back, and player 1 fires first. After each shot it is handed over again, and the next player sees their own fleet first, with the shot just fired at it flashing and named, then aims as usual. The end names the winner. Pass games are not counted in the record, and only player 1's hand-made layout is kept for L, so player 2 never sees it.
 
+## Connecting two Organisers
+
+Each Organiser needs a Comms Link, any version from 1.1 to 4.2. You also need a **null modem** to join the two cables.
+
+A Comms Link cable ends in a 25-pin socket, made to plug into a PC. Two sockets won't plug into each other. Joining them with a plain adaptor doesn't work either, as both Organisers would send on the same wire. A null modem swaps the wires over, so what one sends, the other receives.
+
+1. Get a 25-pin null modem with a plug (male, with pins) at each end. Psion's own Modem Adaptor is wired this way. If yours has sockets, add a male-to-male gender changer to each one.
+2. Switch both Organisers off, and push a Comms Link into the top of each until it clicks.
+3. Plug the null modem in between the two cables.
+4. Run BSHIPS on both and choose **Link**. It doesn't matter who goes first. Each one says `Looking for the other Organiser`, then `Linked:` and the other's model.
+
+There is nothing to set up in the COMMS menu.
+
+To make your own null modem, wire two 25-pin plugs like this:
+
+| Pin on one plug | Pin on the other | Used for |
+|---|---|---|
+| 2 | 3 | Data |
+| 3 | 2 | Data |
+| 7 | 7 | Ground |
+
+Those three wires are all that BSHIPS uses. The wiring is from Psion's Comms Link manual. BSHIPS itself has only been linked in the emulator so far, not over a real cable.
+
 ## Playing over the link
 
-Each Organiser needs a Comms Link, any version from 1.1 to 4.2, and the two cables are joined by a null modem. BSHIPS drives the serial port and the cable itself, so the Comms Link's own software is not used.
+BSHIPS drives the serial port and the cable itself, so the Comms Link's own software is not used.
 
 The two machines talk in short lines at 9600 baud. Every message that matters is sent again until it is answered, so a lost line costs only time. With the cable pulled, both machines show LINK after 10 seconds and carry on when it is back. Quit tells the other player `They left` and isn't counted; Resign counts as a loss.
 
@@ -94,5 +117,6 @@ Still to do on real Organisers: play over real Comms Links and a real cable, hea
 - A CM with a Comms Link fitted has only about 2,200 to 2,400 bytes free, too little for a link game. So BSHIPS has its own serial driver: when there is not room, it drops the Comms Link's code from memory and boots it again on leaving.
 - The busiest 45 variables are in zero page. Others live in the launcher's own translated OPL once it has run, so the kernel itself holds little more than the two seas.
 - Each kind of line is checked for its length as well as its check letter. An answer sent again goes in lower case, and it is never answered again, so two machines can never answer each other's repeats for ever.
+- Psion's Modem Adaptor also crosses pins 4 and 5, the handshake lines. BSHIPS doesn't use them, but other programs may. Leave pins 6 and 20 unconnected: a signal on pin 20 works like the ON/CLEAR key, and keeps the Organiser from switching off.
 - While two machines are linked, the Organiser's own switch-off is held off, so BSHIPS switches the machine off itself after the usual time with no key. Switched on again, the game carries on.
 - The tests run with no Organiser: a headless Organiser built on Jape's emulator code with the 6303's serial port added, and two of them joined by an emulated cable. The machine code's computer player is checked shot for shot against a model of it in JavaScript.
