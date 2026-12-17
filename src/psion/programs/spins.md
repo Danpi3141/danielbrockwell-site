@@ -3,22 +3,25 @@ title: Psion Spins
 category: game
 status: released
 summary: "A five-reel Christmas slot machine for play-money credits, with Santa, carols in two parts, and an advent calendar."
-updated: 2026-12-16
+updated: 2026-12-17
 pack: 32K
-needs: "27,529 bytes: one 32K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
+needs: "27,557 bytes: one 32K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
 licence: MIT
 animations:
   - { src: /assets/img/psion/spins/play-lz64.gif, alt: "Psion Spins on the four-line screen: one spin of the five reels, Santa walks across saying HO HO HO!, then the winning lines add up to 84 credits", screen: "Four-line: LZ and LZ64" }
   - { src: /assets/img/psion/spins/play-cm.gif, alt: "Psion Spins on the two-line screen: two spins of the reels, with Santa walking across during the second", screen: "Two-line: CM, XP and LA (XP 32K)", lines: 2 }
 models:
-  cm:   { state: works, free: 5432 }
-  xp:   { state: works, free: 5432 }
-  la:   { state: works, free: 5432 }
-  lz:   { state: works, free: 5430 }
-  lz64: { state: works, free: 5430 }
+  cm:   { state: works, free: 5460 }
+  xp:   { state: works, free: 5460 }
+  la:   { state: works, free: 5460 }
+  lz:   { state: works, free: 5458 }
+  lz64: { state: works, free: 5458 }
 memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to play a game and save it."
 tested_on: "a real Organiser, and the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and a spin with Santa on all 29 Organiser ROMs it has."
 files:
+  - { file: spins-1.0.2-psion.zip, kind: psion, version: "1.0.2", date: 2026-12-17 }
+  - { file: spins-1.0.2.opk, kind: build, version: "1.0.2", date: 2026-12-17 }
+  - { file: spins-1.0.2-source.zip, kind: source, version: "1.0.2", date: 2026-12-17 }
   - { file: spins-1.0.1-psion.zip, kind: psion, version: "1.0.1", date: 2026-12-16 }
   - { file: spins-1.0.1.opk, kind: build, version: "1.0.1", date: 2026-12-16 }
   - { file: spins-1.0.1-source.zip, kind: source, version: "1.0.1", date: 2026-12-16 }
@@ -48,6 +51,7 @@ screenshots:
   - { src: /assets/img/psion/spins/lz64-santa.png, alt: "Four-line screen: Santa walking across the reels, credits 980, bet 20", screen: "Santa's walk" }
   - { src: /assets/img/psion/spins/cm-reels.png, alt: "Two-line screen: five reels by two rows, 1000 credits, bet 20", screen: "Two-line: CM, XP and LA (XP 32K)", lines: 2 }
 changelog:
+  - { date: 2026-12-17, version: "1.0.2", change: "Fixes a crash with a nearly flat battery. The game could crash or leave a blank screen as it read the pack. It now says BATTERY TOO LOW, switches off, and carries on when you switch it on again. It needs 28 more bytes of memory. The game is the same, and a saved game carries on." }
   - { date: 2026-12-16, version: "1.0.1", change: "Corrects the Organiser files zip. The one for version 1.0 held version 0.9.5 by mistake, so if you loaded 1.0 over a Comms Link, load this one. The 1.0 pack image was right. The pack is also 429 bytes smaller, without its OPL source. The game is the same as 1.0." }
   - { date: 2026-12-16, version: "1.0", change: "Released, after play on a real Organiser and a fresh review of all the code with new tests. Credits: after New player, G no longer gambles the last player's win; replaying the advent scene no longer gives free spins. Keys: the key that skips a scene no longer starts a spin as well; any key stops autoplay; Until Xmas ends with the Xmas Spins; ON backs out of the gamble. Screen: the advent day reads right, and the win counts up on two lines. Sound: footsteps are heard, Soft is in tune, and O Christmas Tree plays to its end. New player keeps the settings. Pulling the pack out while it is being read no longer crashes the Organiser. Spins start sooner. It needs 65 more bytes of memory; a game saved by an earlier version carries on." }
   - { date: 2026-11-25, version: "0.9.5", change: "After an alarm rings, the game puts its own screen back within a second or so. Before, the screen stayed blank or garbled. It needs 7 more bytes of memory." }
@@ -93,5 +97,5 @@ If there is too little memory, SANTA says how many more bytes it needs.
 ## Technical notes
 
 - The game matches a JavaScript reference engine spin for spin: 100,000 spins on each grid with no difference.
-- A 4,962-byte RAM array holds the kernel, the screen driver and one shared region for overlays, scene data and the playing tune. Some variables live in the launchers' own code once it has run.
+- A 4,990-byte RAM array holds the kernel, the screen driver and one shared region for overlays, scene data and the playing tune. Some variables live in the launchers' own code once it has run.
 - The sound engine plays 45 notes from E4 to C8 within 0.7% of pitch, with pulse width, slides, arpeggios and vibrato, and keeps tunes in time while the reels animate.

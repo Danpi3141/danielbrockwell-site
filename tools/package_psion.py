@@ -46,8 +46,8 @@ RELEASES = {
         'run': 'CHESS',
         'title': 'Chess',
         'folder': 'Chess',
-        'version': '1.2.1',
-        'date': (2026, 11, 24),        # 1.0 (21 Nov), 1.1 (22 Nov) and 1.2 (24 Nov) stay downloadable: release files are never replaced
+        'version': '1.2.2',
+        'date': (2026, 12, 17),        # 1.0 (21 Nov), 1.1 (22 Nov), 1.2 and 1.2.1 (24 Nov) stay downloadable: release files are never replaced
         'opk': 'build/game/CHESS.opk',
         # build outputs that do go in (the rest of build/ is listings and test output)
         'build_files': ['build/game/CHESS.opk', 'build/game/CHESS.opl', 'build/game/budget.txt'],
@@ -58,8 +58,8 @@ RELEASES = {
         'psion_skip': {'psion/C4g2.odb'},     # a game exported while testing
         'title': 'Connect 4',
         'folder': 'Connect4',
-        'version': '1.0.2',
-        'date': (2026, 12, 16),        # 1.0 (21 Nov) and 1.0.1 (24 Nov) stay downloadable
+        'version': '1.0.3',
+        'date': (2026, 12, 17),        # 1.0 (21 Nov), 1.0.1 (24 Nov) and 1.0.2 (16 Dec) stay downloadable
         'opk': 'build/game/C4.opk',
         'build_files': ['build/game/C4.opk', 'build/game/C4.opl', 'build/game/C4G.opl',
                         'build/game/budget.txt'],
@@ -69,8 +69,8 @@ RELEASES = {
         'run': 'REV',
         'title': 'Reversi',
         'folder': 'Reversi',
-        'version': '1.1',
-        'date': (2026, 12, 16),        # 0.9 (21 Nov), 1.0 (22 Nov) and 1.0.1 (24 Nov) stay downloadable
+        'version': '1.1.1',
+        'date': (2026, 12, 17),        # 0.9 (21 Nov), 1.0 (22 Nov), 1.0.1 (24 Nov) and 1.1 (16 Dec) stay downloadable
         'opk': 'build/game/REV.opk',
         'build_files': ['build/game/REV.opk', 'build/game/REV.opl', 'build/game/REVG.opl',
                         'build/game/budget.txt'],
@@ -94,8 +94,8 @@ RELEASES = {
         'run': 'RAMPART',
         'title': 'Rampart',
         'folder': 'Rampart',
-        'version': '1.0.1',
-        'date': (2026, 12, 16),       # 1.0 (20 Nov) stays downloadable
+        'version': '1.0.2',
+        'date': (2026, 12, 17),       # 1.0 (20 Nov) and 1.0.1 (16 Dec) stay downloadable
         'dated_opk': '9 to 16',
         'opk': 'RAMPART-small.opk',           # the 16K pack, translated only; RAMPART.opk (32K, with source) is in the zip
         'psion_dir': 'psion-small',           # the same choice for the Organiser files
@@ -118,8 +118,8 @@ RELEASES = {
         'run': 'SANTA',
         'title': 'Psion Spins',
         'folder': 'Spins',
-        'version': '1.0.1',
-        'date': (2026, 12, 16),        # (1.0's Organiser files were 0.9.5's by mistake: check_same stops that now)
+        'version': '1.0.2',
+        'date': (2026, 12, 17),        # (1.0's Organiser files were 0.9.5's by mistake: check_same stops that now)
         'opk': 'build/game/SPINS.opk',
         'build_files': [],
         'models': 'CM, XP, LA, LZ and LZ64',
