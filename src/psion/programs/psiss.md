@@ -3,19 +3,19 @@ title: PSISS
 category: utility
 status: working-build
 summary: "When the International Space Station will pass over you, where to look, and whether you will see it."
-updated: 2026-12-16
+updated: 2026-12-17
 pack: 16K
-needs: "16,281 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT: from a CM, XP or LA (XP 32K), use a 32K pack or larger, as loading puts an extra file on the pack."
+needs: "15,773 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT. Start with a blank pack."
 licence: MIT
 models:
-  cm:   { state: limited, free: 4000 }
-  xp:   { state: works, free: 4000 }
-  la:   { state: works, free: 4000 }
-  lz:   { state: works, free: 4000 }
-  lz64: { state: works, hw: true, free: 4000 }
+  cm:   { state: limited, free: 3940 }
+  xp:   { state: works, free: 3940 }
+  la:   { state: works, free: 3940 }
+  lz:   { state: works, free: 3940 }
+  lz64: { state: works, hw: true, free: 3940 }
 limited_note: "On the CM, fetching the orbit over the Comms Link is a separate program, PSGET, on the same pack. Everything else is the same."
 memory_note: "Free memory as the Organiser's FREE reports it, measured in the emulator: enough for a week's visible passes. Each extra pass takes about 20 bytes. If the memory fills up, PSISS shows the passes it has found so far."
-tested_on: "a real LZ64, and the Jape emulator on all 29 Organiser ROMs it has. Its forecasts line up with other space station apps."
+tested_on: "the Jape emulator, on all 29 Organiser ROMs it has. The version before, 0.12.0, has been run on a real LZ64. Its forecasts line up with other space station apps."
 screenshots:
   - { src: /assets/img/psion/psiss/lz64-pass1.png, alt: "Four-line screen: Wed 21 Jan -4.0 +2d, From 17:39:41 10° W, Top 17:43:03 89° N, Dark 17:45:29 17° E", screen: "A pass over London" }
   - { src: /assets/img/psion/psiss/lz64-menu.png, alt: "Four-line screen: the main menu: Passes, Forecast, Elements, Place, Options, Help", screen: "The main menu" }
@@ -26,6 +26,9 @@ screenshots:
   - { src: /assets/img/psion/psiss/la-pass1p2.png, alt: "Two-line screen: Top 17:43:03, 89° N -4.0", screen: "Two-line: its highest point", lines: 2 }
   - { src: /assets/img/psion/psiss/la-menu.png, alt: "Two-line screen: the main menu: Passes, Forecast, Elements, Place", screen: "Two-line: the main menu", lines: 2 }
 files:
+  - { file: psiss-0.13.0-psion.zip, kind: psion, version: "0.13.0", date: 2026-12-17 }
+  - { file: psiss-0.13.0.opk, kind: build, version: "0.13.0", date: 2026-12-17 }
+  - { file: psiss-0.13.0-source.zip, kind: source, version: "0.13.0", date: 2026-12-17 }
   - { file: psiss-0.12.0-psion.zip, kind: psion, version: "0.12.0", date: 2026-12-16 }
   - { file: psiss-0.12.0.opk, kind: build, version: "0.12.0", date: 2026-12-16 }
   - { file: psiss-0.12.0-source.zip, kind: source, version: "0.12.0", date: 2026-12-16 }
@@ -33,6 +36,7 @@ source: false
 dated_pack: true
 source_without: "its tests and reports"
 changelog:
+  - { date: 2026-12-17, version: "0.13.0", change: "A blank 16K pack is now enough on every model. Before, loading it from a CM, XP or LA (XP 32K) needed a 32K pack. It is 508 bytes smaller on the pack, and needs 60 bytes less free memory. It finds the same passes, just as quickly." }
   - { date: 2026-12-16, version: "0.12.0", change: "Working build, the first released: run on a real LZ64, and tested in the emulator on all 29 Organiser ROMs." }
 ---
 
@@ -57,7 +61,7 @@ Other passes start with **Lit** in place of From: the station comes out of the E
 ## Install
 
 1. Download the **Organiser files** zip and unzip it.
-2. Serve the folder with Psi2Win and run `RPBOOT` on the Organiser: it copies the program onto a pack. From an LZ or LZ64, an empty 16K pack is enough. From a CM, XP or LA (XP 32K), use a 32K pack. [Getting started](/psion/getting-started/) has the steps.
+2. Serve the folder with Psi2Win and run `RPBOOT` on the Organiser: it copies the program onto a pack. A 16K pack is enough, but it must be blank. If a load stops partway, blank the pack before you try again. [Getting started](/psion/getting-started/) has the steps.
 3. On a CM, unplug the Comms Link and press <kbd>ON/CLEAR</kbd> at the main menu, or there won't be enough memory.
 4. **Prog**, **Run**, type `B:PSISS` (or the pack you chose) and press <kbd>EXE</kbd>.
 
@@ -84,24 +88,24 @@ The main menu has Passes, Forecast, Elements, Place, Options and Help.
 
 ## How good the times are
 
-In 630 forecasts at random places and dates, PSISS found the same 6,030 passes as a slower, plainer search on a PC, and every time was within 1.4 seconds of it.
+In 900 forecasts at random places and dates, PSISS found the same 8,517 passes as a slower, plainer search on a PC, and every time was within 1.6 seconds of it.
 
-Its forecasts on a real LZ64 also line up with other space station apps.
+The forecasts of version 0.12.0 on a real LZ64 also line up with other space station apps.
 
 The station itself can still be early or late. Air drag and engine burns change its orbit, so a forecast from old numbers drifts. PSISS puts a **?** on a pass when the numbers will be more than 10 days old by then, and warns you before a forecast when they are more than 14 days old.
 
 ## Where it has got to
 
-Version 0.12.0 is a working build. Everything planned is in, and it has run on a real LZ64. Its forecasts line up with other space station apps. Still to do: try it on a real two-line model.
+Version 0.13.0 is a working build, and everything planned is in. The version before it, 0.12.0, has run on a real LZ64, and its forecasts line up with other space station apps. Still to do: try it on a real two-line model.
 
 ## Technical notes
 
 - The first version was written entirely in OPL and took 4 to 5 minutes to search a week. The search and the pass screens are now machine code, and OPL does the rest.
 - The search uses 32-bit fixed-point numbers instead of OPL's floating point. Its angles wrap round by themselves, like a clock.
-- The sums are written as formulas, and a compiler on the PC turns them into lists of one- and two-byte operations: 1,165 bytes to set up and 1,089 to search. A small interpreter on the Organiser runs the lists, with hand-written 6303 code for the parts that run most.
+- The sums are written as formulas, and a compiler on the PC turns them into lists of one- and two-byte operations: 1,162 bytes to set up and 1,061 to search. A small interpreter on the Organiser runs the lists, with hand-written 6303 code for the parts that run most.
 - For each trip round the Earth it asks the cheapest question first. One angle, between the place and the plane of the orbit, rules out most trips. The closest approach is then worked out directly, with no stepping along the orbit. If only visible passes are wanted, trips in daylight or wholly in shadow are dropped before the full sums.
 - The set-up and the search use the same memory, one after the other. The search's code stays on the pack until it is needed, and is then read over the top of the set-up.
 - Each pass found is stored in 20 bytes, and the text of its whole screen is made from them in about 30 ms.
-- A copy of the search on a PC gives exactly the same answers, to the last bit. On the PC, 6,030 passes at random places and dates were compared with a plain search that looks every 20 seconds: none was missed, none was invented, and the largest error in a time was 1.4 seconds.
-- It fits a 16K Datapak, with about 100 bytes to spare.
+- A copy of the search on a PC gives exactly the same answers, to the last bit. On the PC, 8,517 passes at random places and dates were compared with a plain search that looks every 20 seconds: none was missed, none was invented, and the largest error in a time was 1.5 seconds.
+- It fits a 16K Datapak, with 611 bytes to spare. Loading from a CM, XP or LA (XP 32K) also puts a list of the files on the pack. The list is deleted at the end, but on a Datapak its 531 bytes stay used, which leaves 80. An LZ or LZ64 keeps the list in `A:` instead.
 - A two-line Organiser's clock cannot hold a year after 1999. PSISS takes the true year from the orbit numbers.

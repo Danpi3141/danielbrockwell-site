@@ -197,8 +197,8 @@ RELEASES = {
         'run': 'PSISS',
         'title': 'PSISS',
         'folder': 'PSISS',
-        'version': '0.12.0',
-        'date': (2026, 12, 16),
+        'version': '0.13.0',
+        'date': (2026, 12, 17),        # 0.12.0 (16 Dec) stays downloadable
         'opk': 'dist/PSISS.opk',              # committed in the repo
         'build_files': [],
         # the source and what builds it; the tests, their results and the reports stay in the repo
@@ -212,8 +212,8 @@ RELEASES = {
         'dated_opk': '9 to 16',
         'psion_extra': {'pc/psiss_send.py': 'pc/psiss_send.py'},
         'psion_note': [
-            'Which pack: from an LZ or LZ64 an empty 16K pack is enough. On a CM, XP or LA choose a 32K',
-            'pack or larger, because the loader puts its list of files on the pack as well.',
+            'Which pack: a blank 16K Datapak is enough on every model. If a load stops partway, blank',
+            'the pack before you try again.',
             'On a CM, take the Comms Link off and press ON/CLEAR at the main menu before running PSISS:',
             'its software leaves too little memory.',
             '',
