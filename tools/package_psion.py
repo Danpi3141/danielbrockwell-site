@@ -128,8 +128,8 @@ RELEASES = {
         'run': 'TFA',
         'title': 'Psion 2FA',
         'folder': 'TFA',
-        'version': '0.9.3',
-        'date': (2026, 12, 16),        # 0.9 (23 Nov), 0.9.1 and 0.9.2 (24 Nov) stay downloadable
+        'version': '0.9.4',
+        'date': (2026, 12, 17),        # 0.9 (23 Nov), 0.9.1 and 0.9.2 (24 Nov), 0.9.3 (16 Dec) stay downloadable
         'opk': 'build/game/TFA.opk',          # committed in the repo, with the launchers
         'build_files': [],
         'models': 'CM, XP, LA (XP 32K), LZ and LZ64',

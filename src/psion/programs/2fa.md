@@ -4,9 +4,9 @@ lcd_name: Psion 2FA
 category: utility
 status: experimental
 summary: "A two-factor authenticator: the six-digit sign-in codes (TOTP) that phone apps show, on any Organiser II."
-updated: 2026-12-16
-pack: 16K
-needs: "11,073 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
+updated: 2026-12-17
+pack: 8K
+needs: "8,187 bytes: one 8K Datapak serves every model. Keep your account keys in A: or on another pack: there is no room for them on the 8K pack beside the program. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
 licence: MIT
 download_warning:
   title: "Important: experimental software"
@@ -18,12 +18,12 @@ animations:
   - { src: /assets/img/psion/2fa/play-lz64.gif, alt: "Psion 2FA on the four-line screen: adding an account with the published test key, the Same as phone? check, then the code screen's bar running down until the code changes", screen: "Four-line: LZ and LZ64" }
   - { src: /assets/img/psion/2fa/play-cm.gif, alt: "Psion 2FA on the two-line screen: the code screen counting down to the changeover, with the next code shown", screen: "Two-line: CM, XP and LA (XP 32K)", lines: 2 }
 models:
-  cm:   { state: works, free: 4605 }
-  xp:   { state: works, free: 4605 }
-  la:   { state: works, free: 4605 }
-  lz:   { state: works, free: 4603 }
-  lz64: { state: works, free: 4603, hw: true }
-memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to add an account, show its codes and save. It keeps 400 bytes spare so it can always start again."
+  cm:   { state: works, free: 4204 }
+  xp:   { state: works, free: 4204 }
+  la:   { state: works, free: 4204 }
+  lz:   { state: works, free: 4204 }
+  lz64: { state: works, free: 4204, hw: true }
+memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to add an account, show its codes and save. It keeps 320 bytes spare so it can always start again."
 tested_on: "the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and all 29 Organiser ROMs it has; every code checked against an independent RFC 6238 calculation on a PC. On real hardware, only an LZ64 so far, briefly."
 screenshots:
   - { src: /assets/img/psion/2fa/lz64-codes.png, alt: "Four-line screen: three accounts, GITHUB, GOOGLE and AMAZON, each with its six-digit code, and the countdown bar about half full", screen: "Four-line: LZ and LZ64" }
@@ -31,6 +31,9 @@ screenshots:
   - { src: /assets/img/psion/2fa/lz64-key.png, alt: "Four-line screen: adding an account named GITHUB, its 16-character key typed in groups of four", screen: "Adding an account" }
   - { src: /assets/img/psion/2fa/lz64-check.png, alt: "Four-line screen: the current and next codes for GITHUB, and the question Same as phone? Y/N", screen: "Checking against a phone" }
 files:
+  - { file: 2fa-0.9.4-psion.zip, kind: psion, version: "0.9.4", date: 2026-12-17 }
+  - { file: 2fa-0.9.4.opk, kind: build, version: "0.9.4", date: 2026-12-17 }
+  - { file: 2fa-0.9.4-source.zip, kind: source, version: "0.9.4", date: 2026-12-17 }
   - { file: 2fa-0.9.3-psion.zip, kind: psion, version: "0.9.3", date: 2026-12-16 }
   - { file: 2fa-0.9.3.opk, kind: build, version: "0.9.3", date: 2026-12-16 }
   - { file: 2fa-0.9.3-source.zip, kind: source, version: "0.9.3", date: 2026-12-16 }
@@ -45,6 +48,7 @@ files:
   - { file: 2fa-0.9-source.zip, kind: source, version: "0.9", date: 2026-11-23 }
 source: false
 changelog:
+  - { date: 2026-12-17, version: "0.9.4", change: "Now fits an 8K Datapak, and needs about 400 bytes less memory. Changing the PIN is safe if the battery gives out or the pack comes out part-way: before, some accounts could be left showing wrong codes for good. The same goes for moving the keys to another pack, and for a pack pulled out while a screen is being read from it. A key only half saved when the battery or the pack goes is cleared away, instead of staying as an account with wrong codes. An Organiser that was nearly full could run it once and then not again: fixed." }
   - { date: 2026-12-16, version: "0.9.3", change: "The last of the OPL source is off the pack, which makes it 570 bytes smaller. The program is the same." }
   - { date: 2026-11-24, version: "0.9.2", change: "Two versions can share the Organiser, one on each pack: TFA only uses its own files. Before, with 0.9 on one pack and 0.9.1 on another, it could stop with TFA ERROR 3." }
   - { date: 2026-11-24, version: "0.9.1", change: "Leaving with ON/CLEAR goes straight back to the Organiser's menu. Before, holding the key for more than about a quarter of a second left a blank screen (a pattern on the LZ) until another key was pressed. It needs 4 more bytes of memory." }
@@ -55,7 +59,7 @@ changelog:
 
 An authenticator that shows time-based one-time passwords (TOTP): the six-digit codes many sites ask for at sign-in, which phone apps such as Google Authenticator show. Add an account by typing its key; the Organiser then shows the current code with a bar counting down the 30 seconds, and the next code.
 
-It runs on every Organiser II model from one 16K pack, in 6303 machine code, with SHA-1 and HMAC written for the 6303. Codes depend on the Organiser's clock, so adding an account ends with a check against your phone.
+It runs on every Organiser II model from one 8K pack, in 6303 machine code, with SHA-1 and HMAC written for the 6303. Codes depend on the Organiser's clock, so adding an account ends with a check against your phone.
 
 ## Install
 
@@ -84,6 +88,8 @@ If there is too little memory, TFA says how many more bytes it needs. On a two-l
 
 **PIN:** 4 to 8 digits, asked at the start and whenever the Organiser switches on inside the program. It switches off after two minutes idle. Help has a self-test.
 
+**Changing the PIN** scrambles every key again, which takes a second or so for each account. If a low battery switches the Organiser off part-way, change the battery in the usual way and switch on: it carries on from where it was.
+
 **If a site rejects a code,** check the Organiser's date and time, and Setup's Zone (and Summer on a two-line model). The codes are made from the time, so even a small error in the clock can make a site turn a code down. How much error a site allows varies from site to site.
 
 <h2 id="security">Security</h2>
@@ -100,7 +106,7 @@ The PIN is there to deter casual snooping. It is not the equal of the security i
 
 ## Where it has got to
 
-Version 0.9.2 is an experimental working build: the whole first version works, but it is young. How far it has been tested:
+Version 0.9.4 is an experimental working build: the whole first version works, but it is young. How far it has been tested:
 
 - **In the emulator, extensively:** all five models and all 29 Organiser ROMs it has, including alongside Jaap Scherphuis's Y2000FIX clock patch.
 - **On real hardware, a little:** an LZ64, which signed in to a real site with a code typed from it. The CM, XP, LA (XP 32K) and LZ have not been tried on real hardware.
@@ -114,5 +120,6 @@ The year 2000 handling comes from **Y2000FIX by [Jaap Scherphuis](https://www.ja
 
 ## Technical notes
 
+- Changing the PIN rewrites every key, so everything it needs is read into memory first, and a write that fails is tried again. If a low battery switches the Organiser off part-way, it carries on when it is switched on again, then asks for the new PIN.
 - Account keys are kept in `TFAKEY` (on A:, B: or C:, as Setup's Device says), settings in `A:TFASET`.
-- It keeps 400 bytes free so that it can always start again; below that, saving a new account says OUT OF MEMORY.
+- It keeps 320 bytes free so that it can always start again; below that, saving a new account says OUT OF MEMORY.
