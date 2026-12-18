@@ -128,11 +128,16 @@ RELEASES = {
         'run': 'TFA',
         'title': 'Psion 2FA',
         'folder': 'TFA',
-        'version': '0.9.4',
-        'date': (2026, 12, 17),        # 0.9 (23 Nov), 0.9.1 and 0.9.2 (24 Nov), 0.9.3 (16 Dec) stay downloadable
+        'version': '0.9.5',
+        'date': (2026, 12, 17),        # 0.9 (23 Nov), 0.9.1 and 0.9.2 (24 Nov), 0.9.3 (16 Dec), 0.9.4 (17 Dec) stay downloadable
         'opk': 'build/game/TFA.opk',          # committed in the repo, with the launchers
         'build_files': [],
         'models': 'CM, XP, LA (XP 32K), LZ and LZ64',
+        'psion_note': [
+            'Which pack: a blank 8K Datapak is enough on every model (7,980 bytes are used on a CM,',
+            'XP or LA, whose loader leaves its file list on the pack). If a load stops partway, blank',
+            'the pack before you try again.',
+        ],
     },
     'bignum': {
         'run': 'BIGNUM',

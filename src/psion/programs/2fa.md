@@ -6,31 +6,34 @@ status: experimental
 summary: "A two-factor authenticator: the six-digit sign-in codes (TOTP) that phone apps show, on any Organiser II."
 updated: 2026-12-17
 pack: 8K
-needs: "8,187 bytes: one 8K Datapak serves every model. Keep your account keys in A: or on another pack: there is no room for them on the 8K pack beside the program. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
+needs: "7,855 bytes: one blank 8K Datapak serves every model, loaded from the Organiser files or the pack image. Keep your account keys in A: or on another pack if you can: the 8K pack has room beside the program for only a few. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
 licence: MIT
 download_warning:
   title: "Important: experimental software"
   paras:
-    - "Psion 2FA has been tested extensively in the emulator and a little on a real Organiser, but its reliability over a long time is not yet known."
+    - "Psion 2FA has been tested extensively in the emulator and a little on real Organisers, but its reliability over a long time is not yet known."
     - "Keep your phone authenticator alongside the Organiser, and a paper copy of your recovery codes somewhere safe."
     - "Never rely on the Organiser as your only authenticator. Read the <a href=\"#security\">Security</a> section before adding a real account."
 animations:
   - { src: /assets/img/psion/2fa/play-lz64.gif, alt: "Psion 2FA on the four-line screen: adding an account with the published test key, the Same as phone? check, then the code screen's bar running down until the code changes", screen: "Four-line: LZ and LZ64" }
   - { src: /assets/img/psion/2fa/play-cm.gif, alt: "Psion 2FA on the two-line screen: the code screen counting down to the changeover, with the next code shown", screen: "Two-line: CM, XP and LA (XP 32K)", lines: 2 }
 models:
-  cm:   { state: works, free: 4204 }
-  xp:   { state: works, free: 4204 }
-  la:   { state: works, free: 4204 }
-  lz:   { state: works, free: 4204 }
-  lz64: { state: works, free: 4204, hw: true }
+  cm:   { state: works, free: 3886 }
+  xp:   { state: works, free: 3886 }
+  la:   { state: works, free: 3886 }
+  lz:   { state: works, free: 3886 }
+  lz64: { state: works, free: 3886, hw: true }
 memory_note: "Free memory as the Organiser's FREE reports it on a fresh machine, measured in the emulator: enough to add an account, show its codes and save. It keeps 320 bytes spare so it can always start again."
-tested_on: "the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and all 29 Organiser ROMs it has; every code checked against an independent RFC 6238 calculation on a PC. On real hardware, only an LZ64 so far, briefly."
+tested_on: "the Jape emulator: CM, XP, LA (XP 32K), LZ and LZ64, and all 29 Organiser ROMs it has; every code checked against an independent RFC 6238 calculation on a PC. On real hardware, an LZ64 and a CM so far, briefly."
 screenshots:
   - { src: /assets/img/psion/2fa/lz64-codes.png, alt: "Four-line screen: three accounts, GITHUB, GOOGLE and AMAZON, each with its six-digit code, and the countdown bar about half full", screen: "Four-line: LZ and LZ64" }
   - { src: /assets/img/psion/2fa/cm-codes.png, alt: "Two-line screen: GITHUB 598 204, and the next code 004 877 in 20 seconds", screen: "Two-line: CM, XP and LA (XP 32K)", lines: 2 }
   - { src: /assets/img/psion/2fa/lz64-key.png, alt: "Four-line screen: adding an account named GITHUB, its 16-character key typed in groups of four", screen: "Adding an account" }
   - { src: /assets/img/psion/2fa/lz64-check.png, alt: "Four-line screen: the current and next codes for GITHUB, and the question Same as phone? Y/N", screen: "Checking against a phone" }
 files:
+  - { file: 2fa-0.9.5-psion.zip, kind: psion, version: "0.9.5", date: 2026-12-17 }
+  - { file: 2fa-0.9.5.opk, kind: build, version: "0.9.5", date: 2026-12-17 }
+  - { file: 2fa-0.9.5-source.zip, kind: source, version: "0.9.5", date: 2026-12-17 }
   - { file: 2fa-0.9.4-psion.zip, kind: psion, version: "0.9.4", date: 2026-12-17 }
   - { file: 2fa-0.9.4.opk, kind: build, version: "0.9.4", date: 2026-12-17 }
   - { file: 2fa-0.9.4-source.zip, kind: source, version: "0.9.4", date: 2026-12-17 }
@@ -48,6 +51,7 @@ files:
   - { file: 2fa-0.9-source.zip, kind: source, version: "0.9", date: 2026-11-23 }
 source: false
 changelog:
+  - { date: 2026-12-17, version: "0.9.5", change: "Smaller and quicker: the pack is 7,855 bytes and it needs about 320 bytes less memory. Loaded with RPBOOT onto a CM, XP or LA, 0.9.4 needed more than an 8K pack (it stopped with PACK FULL); 0.9.5 fits, with room left over. It starts sooner when there is no PIN, and a key of 32 characters or fewer is scrambled in one pass instead of two. Moving the keys to another pack checks more before it writes. Keys and settings from earlier versions work as before." }
   - { date: 2026-12-17, version: "0.9.4", change: "Now fits an 8K Datapak, and needs about 400 bytes less memory. Changing the PIN is safe if the battery gives out or the pack comes out part-way: before, some accounts could be left showing wrong codes for good. The same goes for moving the keys to another pack, and for a pack pulled out while a screen is being read from it. A key only half saved when the battery or the pack goes is cleared away, instead of staying as an account with wrong codes. An Organiser that was nearly full could run it once and then not again: fixed." }
   - { date: 2026-12-16, version: "0.9.3", change: "The last of the OPL source is off the pack, which makes it 570 bytes smaller. The program is the same." }
   - { date: 2026-11-24, version: "0.9.2", change: "Two versions can share the Organiser, one on each pack: TFA only uses its own files. Before, with 0.9 on one pack and 0.9.1 on another, it could stop with TFA ERROR 3." }
@@ -106,10 +110,10 @@ The PIN is there to deter casual snooping. It is not the equal of the security i
 
 ## Where it has got to
 
-Version 0.9.4 is an experimental working build: the whole first version works, but it is young. How far it has been tested:
+Version 0.9.5 is an experimental working build: the whole first version works, but it is young. How far it has been tested:
 
 - **In the emulator, extensively:** all five models and all 29 Organiser ROMs it has, including alongside Jaap Scherphuis's Y2000FIX clock patch.
-- **On real hardware, a little:** an LZ64, which signed in to a real site with a code typed from it. The CM, XP, LA (XP 32K) and LZ have not been tried on real hardware.
+- **On real hardware, a little:** an LZ64, which signed in to a real site with a code typed from it, and a CM, loaded with RPBOOT onto an 8K Datapak. The XP, LA (XP 32K) and LZ have not been tried on real hardware.
 - **The codes:** every code it showed was checked against an independent RFC 6238 calculation on a PC, and they all matched.
 - **Still to do:** long-term reliability on real hardware: how far the clock drifts against a phone over weeks, pack read times, and switching off and on.
 - **No independent security audit** has been done.
