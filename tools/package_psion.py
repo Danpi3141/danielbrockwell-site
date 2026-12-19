@@ -46,8 +46,8 @@ RELEASES = {
         'run': 'CHESS',
         'title': 'Chess',
         'folder': 'Chess',
-        'version': '1.2.2',
-        'date': (2026, 12, 17),        # 1.0 (21 Nov), 1.1 (22 Nov), 1.2 and 1.2.1 (24 Nov) stay downloadable: release files are never replaced
+        'version': '1.3.0',
+        'date': (2026, 12, 19),        # 1.0 (21 Nov), 1.1 (22 Nov), 1.2 and 1.2.1 (24 Nov), 1.2.2 (17 Dec) stay downloadable: release files are never replaced
         'opk': 'build/game/CHESS.opk',
         # build outputs that do go in (the rest of build/ is listings and test output)
         'build_files': ['build/game/CHESS.opk', 'build/game/CHESS.opl', 'build/game/budget.txt'],
