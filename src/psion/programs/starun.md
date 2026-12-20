@@ -1,7 +1,7 @@
 ---
 title: STARUN
 category: game
-status: experimental
+status: working-build
 summary: "A race against two computer runners: each round is one of twelve mini games, and the stars you win add to your roll."
 updated: 2026-12-20
 pack: 16K
@@ -30,7 +30,7 @@ files:
   - { file: starun-0.9.1-source.zip, kind: source, version: "0.9.1", date: 2026-12-19 }
 source: false
 changelog:
-  - { date: 2026-12-19, version: "0.9.1", change: "Experimental working build: the whole game, tested in the emulator on all 14 LZ and LZ64 ROMs and played on a real LZ64. It needs 4,638 bytes free, about half what the first build needed." }
+  - { date: 2026-12-19, version: "0.9.1", change: "Working build: the whole game, tested in the emulator on all 14 LZ and LZ64 ROMs and played on a real LZ64. It needs 4,638 bytes free, about half what the first build needed." }
 ---
 
 ## About
@@ -81,7 +81,7 @@ Left alone for five minutes outside a game, the Organiser switches itself off. <
 
 ## Where it has got to
 
-Version 0.9.1 is the whole game, played on a real LZ64. In the emulator it has been tested on all 14 LZ and LZ64 ROMs: races checked screen for screen against a separate model of the rules, computer players playing every game at every level, and checks for leaving, switching off and pulling out the pack. It is called experimental because so far it has been tried on just one real Organiser. To save memory, most screens are read from the pack as they are needed.
+Version 0.9.1 is the whole game, played on a real LZ64. In the emulator it has been tested on all 14 LZ and LZ64 ROMs: races checked screen for screen against a separate model of the rules, computer players playing every game at every level, and checks for leaving, switching off and pulling out the pack. So far it has been tried on one real Organiser. To save memory, most screens are read from the pack as they are needed.
 
 ## Technical notes
 
