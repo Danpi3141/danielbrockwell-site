@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { jsonLd, lastModified } from './lib/machine.js';
+import { jsonLd, lastModified, inVersion } from './lib/machine.js';
 
 const SRC = 'src';
 const STATUSES = ['released', 'in-use', 'ongoing', 'working-build', 'experimental', 'in-development', 'planned', 'exploring'];
@@ -172,9 +172,10 @@ export default function (eleventyConfig) {
     const ok = list.filter((m) => ['works', 'limited'].includes(models?.[m.id]?.state)).map((m) => m.name);
     return ok.length === list.length ? 'All five models' : ok.join(', ');
   });
-  eleventyConfig.addFilter('onlyVersion', (files, v) => (files || []).filter((f) => String(f.version) === String(v)));
+  // a version's files (a guide counts with later versions until a newer guide: lib/machine.js inVersion)
+  eleventyConfig.addFilter('onlyVersion', (files, v) => (files || []).filter((f) => inVersion(f, files, v)));
   eleventyConfig.addFilter('concat', (arr, x) => (arr || []).concat([x]));
-  eleventyConfig.addFilter('notVersion', (files, v) => (files || []).filter((f) => String(f.version) !== String(v)));
+  eleventyConfig.addFilter('notVersion', (files, v) => (files || []).filter((f) => !inVersion(f, files, v)));
   eleventyConfig.addFilter('neighbours', (items, url) => {
     const i = (items || []).findIndex((x) => x.url === url);
     return { prev: i > 0 ? items[i - 1] : null, next: i >= 0 && i < items.length - 1 ? items[i + 1] : null };

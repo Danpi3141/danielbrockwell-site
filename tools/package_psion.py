@@ -241,8 +241,8 @@ RELEASES = {
         'run': 'STARUN',
         'title': 'STARUN',
         'folder': 'STARUN',
-        'version': '0.9.1',
-        'date': (2026, 12, 19),
+        'version': '0.9.2',
+        'date': (2026, 12, 20),        # 0.9.1 (19 Dec) stays downloadable
         'opk': 'dist/STARUN.opk',             # committed in the repo
         'build_cmd': 'python tools/build.py --psion',
         'build_files': [],

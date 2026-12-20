@@ -5,7 +5,7 @@ status: working-build
 summary: "A race against two computer runners: each round is one of twelve mini games, and the stars you win add to your roll."
 updated: 2026-12-20
 pack: 16K
-needs: "16,113 bytes: a 16K Datapak or Rampak. In an emulator, load the pack image into slot B of an LZ or LZ64. On a real Organiser, load the Organiser files zip with RPBOOT onto B: or C:, not A:."
+needs: "16,117 bytes: a 16K Datapak or Rampak. In an emulator, load the pack image into slot B of an LZ or LZ64. On a real Organiser, load the Organiser files zip with RPBOOT onto B: or C:, not A:."
 licence: MIT
 animations:
   - { src: /assets/img/psion/starun/play-lz64.gif, alt: "A first round of STARUN: the menu, the race set-up, the round card drawing Pairs, then a game of Pairs played from memory, with some wrong guesses, finding the last pair at turn 13; the three runners' stars (two for you), a move card for each runner, the board, then DOWN for the Squares screen and back", caption: "Four-line: LZ and LZ64" }
@@ -25,12 +25,16 @@ screenshots:
   - { src: /assets/img/psion/starun/lz64-board.png, alt: "Four-line screen: the board, squares 1 to 16 along the top row and 17 to 32 along the third, with the squares' symbols, the runners' letters under their squares, R 1 and 1st", screen: "The board" }
   - { src: /assets/img/psion/starun/lz64-over.png, alt: "Four-line screen: You win! Round 7: 1 You 33, 14 stars; 2 Bix 26, 10 stars; 3 Ada 16, 3 stars", screen: "The end of a race" }
 files:
+  - { file: starun-0.9.2-psion.zip, kind: psion, version: "0.9.2", date: 2026-12-20 }
+  - { file: starun-0.9.2.opk, kind: build, version: "0.9.2", date: 2026-12-20 }
+  - { file: starun-0.9.2-source.zip, kind: source, version: "0.9.2", date: 2026-12-20 }
   - { file: starun-0.9.1-psion.zip, kind: psion, version: "0.9.1", date: 2026-12-19 }
   - { file: starun-0.9.1.opk, kind: build, version: "0.9.1", date: 2026-12-19 }
   - { file: starun-0.9.1-source.zip, kind: source, version: "0.9.1", date: 2026-12-19 }
   - { file: starun-0.9.1-guide.pdf, kind: guide, version: "0.9.1", date: 2026-12-20 }
 source: false
 changelog:
+  - { date: 2026-12-20, version: "0.9.2", change: "A fix, found on a real LZ64: after a race, choosing Games from the menu showed the result of a game you had not played and then stopped with a TRAP error, and Records opened at its second page. Both now work as they should." }
   - { date: 2026-12-19, version: "0.9.1", change: "Working build: the whole game, tested in the emulator on all 14 LZ and LZ64 ROMs and played on a real LZ64. It needs 4,638 bytes free, about half what the first build needed." }
 ---
 
@@ -84,7 +88,7 @@ Left alone for five minutes outside a game, the Organiser switches itself off. <
 
 ## Where it has got to
 
-Version 0.9.1 is the whole game, played on a real LZ64. In the emulator it has been tested on all 14 LZ and LZ64 ROMs: races checked screen for screen against a separate model of the rules, computer players playing every game at every level, and checks for leaving, switching off and pulling out the pack. So far it has been tried on one real Organiser. To save memory, most screens are read from the pack as they are needed.
+Version 0.9.2 is the whole game, played on a real LZ64. In the emulator it has been tested on all 14 LZ and LZ64 ROMs: races checked screen for screen against a separate model of the rules, computer players playing every game at every level, and checks for leaving, switching off and pulling out the pack. So far it has been tried on one real Organiser. To save memory, most screens are read from the pack as they are needed.
 
 ## Technical notes
 
