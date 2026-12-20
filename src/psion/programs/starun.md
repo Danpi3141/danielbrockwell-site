@@ -7,6 +7,8 @@ updated: 2026-12-20
 pack: 16K
 needs: "16,113 bytes: a 16K Datapak or Rampak. In an emulator, load the pack image into slot B of an LZ or LZ64. On a real Organiser, load the Organiser files zip with RPBOOT onto B: or C:, not A:."
 licence: MIT
+animations:
+  - { src: /assets/img/psion/starun/play-lz64.gif, alt: "A first round of STARUN: the menu, the race set-up, the round card drawing Pairs, a game of Pairs played to the end, the three runners' stars, a move card for each runner (yours lands on a Shortcut), the board, then DOWN for the Squares screen and back", caption: "Four-line: LZ and LZ64" }
 models:
   cm:   { state: no }
   xp:   { state: no }
