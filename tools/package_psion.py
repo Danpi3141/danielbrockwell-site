@@ -9,7 +9,8 @@ For each program in RELEASES it writes two files into src/downloads/psion/<slug>
                                 LICENSE and RELEASE.txt at the top
 
 Release files are never overwritten: if a file is already there with different bytes the script
-stops (a new version gets a new file name). The exceptions are --rescrub and --drop-skipped (below).
+stops (a new version gets a new file name). The exceptions are --rescrub, --drop-skipped and
+--new-rpload (below).
 
 The zip is reproducible: entries are sorted and carry the release date, so running the script
 again gives the same bytes and the same SHA-256.
@@ -23,6 +24,8 @@ when it happened.
     python -I tools/package_psion.py --list     # show what each zip would hold, write nothing
     python -I tools/package_psion.py --rescrub src/downloads/psion/chess/chess-1.0-source.zip
     python -I tools/package_psion.py --drop-skipped src/downloads/psion/chess/chess-1.3.0-source.zip
+    python -I tools/package_psion.py --new-rpload src/downloads/psion/chess/chess-1.3.0-*.zip
+                                  # put Tools' current RPLOAD loader into released zips, in place
                                   # shorten home-folder paths in a zip already released, in place
 """
 import argparse
@@ -580,6 +583,103 @@ def drop_tools_skip(path):
                                                        format(len(data), ','), sha256(data)))
 
 
+# --new-rpload: the loader files a released zip takes from Tools at HEAD. The translator and pack
+# builder have not changed since Tools' first commit, so the program and its pack are untouched.
+RPLOAD_TOOLS = ('RPLOAD.opl', 'mkrpdata.py', 'README.md', 'tests/rpload/', 'tests/rpspeed/')
+RPLOAD_GONE = ('rpload.asm', 'rpdec.asm')
+RPLOAD_OB3 = 'tests/rpload/build/ok/RPLOAD.OB3'
+
+
+def rpload_note():
+    head = git(TOOLS, 'rev-parse', '--short', 'HEAD').decode().strip()
+    return ('Updated %s: RPLOAD, the loader for the LZ and LZ64, is the newer one from the Tools repo '
+            '(commit %s): smaller (1.9K instead of 2.5K), about 2.4K less memory while it runs, and a '
+            'better time estimate. The program itself is unchanged.' % ('20 Dec 2026', head))
+
+
+def wrap(text, width=96):
+    out, line = [], ''
+    for w in text.split():
+        if line and len(line) + 1 + len(w) > width:
+            out.append(line)
+            line = w
+        else:
+            line = (line + ' ' + w).strip()
+    return out + [line]
+
+
+def new_rpload(path):
+    """Put Tools' current RPLOAD into a released zip, in place: RPLOAD.OB3 wherever it is, and in
+    a source zip the loader's sources and tests under Tools/ (rpload.asm and rpdec.asm go); a note
+    goes into RELEASE.txt or README.txt. Other entries keep their order, dates and contents."""
+    if git(TOOLS, 'status', '--porcelain', '--untracked-files=no').strip():
+        sys.exit('STOP: Tools has uncommitted changes')
+    ob3 = subprocess.run(['git', '-C', TOOLS, 'show', 'HEAD:' + RPLOAD_OB3], capture_output=True, check=True).stdout
+    tools = {}
+    for f in git(TOOLS, 'ls-tree', '-r', '--name-only', 'HEAD').decode().split('\n'):
+        if f and f.startswith(RPLOAD_TOOLS) and not f.startswith(tuple(TOOLS_SKIP)):
+            tools[f] = scrub(subprocess.run(['git', '-C', TOOLS, 'show', 'HEAD:' + f], capture_output=True, check=True).stdout)[0]
+    with open(path, 'rb') as fh:
+        old = fh.read()
+    note = rpload_note()
+    entries, changed = [], 0
+    with zipfile.ZipFile(io.BytesIO(old)) as zin:
+        infos = zin.infolist()
+        top = infos[0].filename.split('/', 1)[0] + '/'
+        stamp = infos[0].date_time
+        source = any(i.filename == top + 'Tools/RPLOAD.opl' for i in infos)
+        if any(note.split(':')[0] in zin.read(i).decode('latin-1') for i in infos
+               if i.filename.endswith(('/RELEASE.txt', '/README.txt')) and i.filename.count('/') == 1):
+            print('done     %s' % os.path.basename(path))
+            return
+        names = [i.filename for i in infos]
+        files_before = sum(1 for n in names if not n.endswith('/'))
+        for info in infos:
+            name, data = info.filename, zin.read(info)
+            rest = name[len(top):]
+            if source and rest.startswith('Tools/'):
+                t = rest[len('Tools/'):]
+                if t in RPLOAD_GONE or (t.startswith(RPLOAD_TOOLS) and t not in tools):
+                    changed += 1
+                    continue
+                if t in tools:
+                    changed += data != tools[t]
+                    data = tools.pop(t)
+            elif name.endswith('/RPLOAD.OB3'):
+                changed += data != ob3
+                data = ob3
+            entries.append([name, data, info.date_time, info.external_attr])
+        if source and tools:
+            # new Tools files go into the Tools block, which is in name order
+            ti = [i for i, e in enumerate(entries) if e[0].startswith(top + 'Tools/')]
+            block = entries[ti[0]:ti[-1] + 1] + [[top + 'Tools/' + t, d, stamp, 0o644 << 16] for t, d in tools.items()]
+            block.sort(key=lambda e: e[0])
+            entries[ti[0]:ti[-1] + 1] = block
+            changed += len(tools)
+        files_after = sum(1 for e in entries if not e[0].endswith('/'))
+        for e in entries:
+            if e[0] in (top + 'RELEASE.txt', top + 'README.txt'):
+                text = e[1].decode('utf-8')
+                text = re.sub(r'\b(\d+) files\.\s*$', lambda m: '%d files.\n' % (int(m.group(1)) + files_after - files_before), text)
+                head, last = text.rstrip('\n').rsplit('\n', 1)
+                e[1] = (head + '\n' + '\n'.join(wrap(note)) + '\n\n' + last + '\n').encode('utf-8')
+    if not changed:
+        print('same     %s' % os.path.basename(path))
+        return
+    out = io.BytesIO()
+    with zipfile.ZipFile(out, 'w') as zout:
+        for name, data, dt, attr in entries:
+            new = zipfile.ZipInfo(name, date_time=dt)
+            new.compress_type = zipfile.ZIP_DEFLATED
+            new.external_attr = attr
+            zout.writestr(new, data, compresslevel=9)
+    data = out.getvalue()
+    with open(path, 'wb') as fh:
+        fh.write(data)
+    print('rpload   %s  %d entries changed  %s bytes  sha256 %s' % (os.path.basename(path), changed,
+                                                                 format(len(data), ','), sha256(data)))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('slugs', nargs='*', help='programs to package (default: all)')
@@ -587,7 +687,12 @@ def main():
     ap.add_argument('--allow-dirty', action='store_true', help='package HEAD even if the repo has uncommitted changes')
     ap.add_argument('--rescrub', nargs='+', metavar='ZIP', help='shorten home-folder paths in released source zips, in place')
     ap.add_argument('--drop-skipped', nargs='+', metavar='ZIP', help='take Tools/farm (TOOLS_SKIP) out of released source zips, in place')
+    ap.add_argument('--new-rpload', nargs='+', metavar='ZIP', help="put Tools' current RPLOAD into released zips, in place")
     a = ap.parse_args()
+    if a.new_rpload:
+        for p in a.new_rpload:
+            new_rpload(p)
+        return
     if a.drop_skipped:
         for p in a.drop_skipped:
             drop_tools_skip(p)
