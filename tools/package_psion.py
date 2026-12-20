@@ -150,8 +150,8 @@ RELEASES = {
         'run': 'BIGNUM',
         'title': 'BigNum',
         'folder': 'BigNum',
-        'version': '0.9.10',
-        'date': (2026, 11, 27),
+        'version': '0.9.12',
+        'date': (2026, 12, 20),        # 0.9.5 to 0.9.10 (25-27 Nov) stay downloadable; 0.9.11 was never published
         'opk': 'build/game/BIGNUM.opk',       # committed in the repo, with the listings
         'build_files': [],
         'models': 'CM (reduced), XP, LA (XP 32K), LZ and LZ64',

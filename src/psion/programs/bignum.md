@@ -3,9 +3,9 @@ title: BigNum
 category: utility
 status: working-build
 summary: "A big-number calculator modelled on YAFU: exact arithmetic, primality proofs, and factoring up to a quadratic sieve."
-updated: 2026-11-27
+updated: 2026-12-20
 pack: 64K
-needs: "60,027 bytes: one 64K Datapak serves every model, and stays in the Organiser while BigNum runs. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
+needs: "61,119 bytes: one 64K Datapak serves every model, and stays in the Organiser while BigNum runs. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT."
 licence: MIT
 animations:
   - { src: /assets/img/psion/bignum/play-lz64.gif, alt: "BigNum on the four-line screen: FACTOR(2**64+1) is typed in, trial division and a prime check run, the quadratic sieve counts its relations and combines them, and it shows the two prime factors 274177 and 67280421310721", caption: "Four-line: LZ and LZ64 (3× speed)" }
@@ -29,6 +29,9 @@ screenshots:
   - { src: /assets/img/psion/bignum/cm-factor.png, alt: "Two-line screen: PRP23, factor 2 of 2, 3868132180381 and dots", screen: "Two-line: CM, XP and LA (XP 32K)", lines: 2 }
   - { src: /assets/img/psion/bignum/cm-na.png, alt: "Two-line screen on a CM: NOT AVAILABLE, with QS(2**64+1) on the entry line", screen: "No sieve on the CM", lines: 2 }
 files:
+  - { file: bignum-0.9.12-psion.zip, kind: psion, version: "0.9.12", date: 2026-12-20 }
+  - { file: bignum-0.9.12.opk, kind: build, version: "0.9.12", date: 2026-12-20 }
+  - { file: bignum-0.9.12-source.zip, kind: source, version: "0.9.12", date: 2026-12-20 }
   - { file: bignum-0.9.10-psion.zip, kind: psion, version: "0.9.10", date: 2026-11-27 }
   - { file: bignum-0.9.10.opk, kind: build, version: "0.9.10", date: 2026-11-27 }
   - { file: bignum-0.9.10-source.zip, kind: source, version: "0.9.10", date: 2026-11-27 }
@@ -46,6 +49,7 @@ files:
   - { file: bignum-0.9.5-source.zip, kind: source, version: "0.9.5", date: 2026-11-25 }
 source: false
 changelog:
+  - { date: 2026-12-20, version: "0.9.12", change: "Much quicker with numbers just above or below a power of 2, such as 2**521-1 or 2**2047+1919: MODEXP and the prime tests take a third to a quarter of the time on every model. ISPRIME(2**521-1) takes 69 seconds on an LZ64 (173 before), and ISPRIME(2**2047+1919) 2 h 20 min (6 h). Adding, taking away and showing a long number need less memory: on a CM, showing a 2,048-bit result needs 1,091 bytes, not 1,349. Fixed: with free memory in a narrow band, a long MODEXP could run to its end and then stop with NO MEMORY. A MODEXP short of memory can now be kept with K, like other long jobs. It needs no more memory; the pack is 1,092 bytes larger." }
   - { date: 2026-11-27, version: "0.9.10", change: "UP and DOWN on the factors' screen are about ten times quicker: 0.04 seconds a step on an LZ64 (0.4 before), 0.02 on a CM. No more memory needed." }
   - { date: 2026-11-26, version: "0.9.9", change: "Quicker: fewer and faster reads from the pack, trial division's primes from a table, and Karatsuba squares for long numbers (not on the CM). FACTOR(2**168-1) takes 36 seconds on an LZ64 (48 before), PROVE(2**127-1) 18 (32), LLT(2203) 38 minutes (49). New command TIER: the memory tier BigNum is running in. It needs 25 bytes more memory." }
   - { date: 2026-11-25, version: "0.9.8", change: "The sieve no longer stalls: in 0.9.5 and 0.9.7 some numbers of 14 to 17 digits, or a part that size left over in a longer one, took minutes or never finished (answers were never wrong). S on the factors' screen saves them, except on the CM. A power follows its prime, as in 3^2. Rho's time left is right for small numbers, and it is only tried where it pays." }
@@ -137,9 +141,9 @@ Measured in the emulator, at an Organiser's speed:
 
 | Job | LZ64 | CM |
 |---|---|---|
-| Is 2<sup>127</sup> − 1 prime? (39 digits) | 6 seconds | 6 seconds |
-| Is 2<sup>521</sup> − 1 prime? (157 digits) | 2 min 52 s | 3 min 23 s |
-| Is 2<sup>2047</sup> + 1919 prime? (617 digits) | 6 h 1 min | 7 h 13 min |
+| Is 2<sup>127</sup> − 1 prime? (39 digits) | 5 seconds | 5 seconds |
+| Is 2<sup>521</sup> − 1 prime? (157 digits) | 1 min 9 s | 1 min 20 s |
+| Is 2<sup>2047</sup> + 1919 prime? (617 digits) | 2 h 20 min | 5 h 44 min |
 | Factor 2<sup>101</sup> − 1 (31 digits) | ~4 min | 5 h 27 min |
 | Factor 2<sup>128</sup> + 1 (39 digits) | ~33 min | ~2 days\* |
 | Factor 40 digits into 20 and 20 | ~40 min | ~5 days\* |
@@ -174,3 +178,4 @@ A longer number needs more memory for each prime: about 39 bytes at 36 digits an
 
 - Numbers below 2<sup>64</sup> that pass the prime test are certain to be prime. Above that, ISPRIME finds a probable prime (marked PRP) and PROVE proves it when enough of N−1 or N+1 can be factored.
 - The sieve uses up to 240 primes, a multiplier, and one large prime in each relation.
+- Modular arithmetic uses Montgomery's method, except for a modulus of 64 bits or more within 65,535 of a power of 2 (2<sup>k</sup> − c or 2<sup>k</sup> + c). From 0.9.12 that is reduced by folding: the bits above 2<sup>k</sup> are multiplied by c and added back (or taken away). An overlay of 317 bytes, read in under the working slots, does it, so it costs no memory. A kept job records which form it was in and is converted if it resumes in the other.
