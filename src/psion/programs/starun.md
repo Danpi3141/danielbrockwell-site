@@ -28,6 +28,7 @@ files:
   - { file: starun-0.9.1-psion.zip, kind: psion, version: "0.9.1", date: 2026-12-19 }
   - { file: starun-0.9.1.opk, kind: build, version: "0.9.1", date: 2026-12-19 }
   - { file: starun-0.9.1-source.zip, kind: source, version: "0.9.1", date: 2026-12-19 }
+  - { file: starun-0.9.1-guide.pdf, kind: guide, version: "0.9.1", date: 2026-12-20 }
 source: false
 changelog:
   - { date: 2026-12-19, version: "0.9.1", change: "Working build: the whole game, tested in the emulator on all 14 LZ and LZ64 ROMs and played on a real LZ64. It needs 4,638 bytes free, about half what the first build needed." }
@@ -57,6 +58,8 @@ In the Jape emulator, use the pack image instead: **Select OPK file**, choose it
 If there is too little memory, STARUN says how many more bytes it needs. On a CM, XP or LA it says `STARUN: LZ only` and goes back to the menu.
 
 ## Manual
+
+The **[how-to-play guide](/downloads/psion/starun/starun-0.9.1-guide.pdf)** (PDF, 17 pages) has everything below in more detail: every square, the rivals' odds, and each of the twelve mini games with its screen, its keys, the stars it gives at each level and a tip.
 
 **The menu:** Race, Games, Records, Help and Sound. The arrow keys move the pointer, <kbd>EXE</kbd> picks, and <kbd>ON/CLEAR</kbd> goes back.
 

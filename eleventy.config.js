@@ -13,7 +13,7 @@ const CATEGORIES = ['game', 'utility'];
 const SECTIONS = ['android', 'personal'];
 const MODEL_IDS = ['cm', 'xp', 'la', 'lz', 'lz64'];
 const MODEL_STATES = ['works', 'limited', 'no', 'untested'];   // limited: runs, with much less than on the others
-const FILE_KINDS = ['psion', 'build', 'source'];
+const FILE_KINDS = ['psion', 'build', 'source', 'guide'];
 
 const isLive = () => process.env.ELEVENTY_RUN_MODE === 'build';
 
@@ -60,7 +60,7 @@ function check(item, kind) {
   } else if (d.section && !SECTIONS.includes(d.section)) errs.push(`section "${d.section}" is not android or personal`);
   for (const f of d.files || []) {
     if (!f.file || !f.version || !f.date) errs.push('a files entry needs file, version and date');
-    if (f.kind && !FILE_KINDS.includes(f.kind)) errs.push(`file kind "${f.kind}" is not build or source`);
+    if (f.kind && !FILE_KINDS.includes(f.kind)) errs.push(`file kind "${f.kind}" is not psion, build, source or guide`);
     const rel = `downloads/${kind === 'program' ? 'psion' : d.section}/${item.fileSlug}/${f.file}`;
     if (!fs.existsSync(path.join(SRC, rel))) errs.push(`listed file ${rel} does not exist`);
   }
@@ -150,7 +150,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter('withFiles', (items) => (items || []).filter((i) => (i.data.files || []).length));
   eleventyConfig.addFilter('filesOfKind', (files, k) => (files || []).filter((f) => (f.kind || 'build') === k));
   // one version's files, the main download (the pack image, or the APK) first
-  const KIND_ORDER = ['build', 'psion', 'source'];
+  const KIND_ORDER = ['build', 'psion', 'source', 'guide'];
   eleventyConfig.addFilter('mainFirst', (files) => [...(files || [])].sort((a, b) => KIND_ORDER.indexOf(a.kind || 'build') - KIND_ORDER.indexOf(b.kind || 'build')));
   eleventyConfig.addFilter('newestVersion', (files) => {
     const v = (files || []).map((f) => String(f.version));

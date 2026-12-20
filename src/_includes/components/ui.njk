@@ -154,7 +154,7 @@
   <h3 class="dl-also">Also</h3>
   <ul class="dl-alts">
     {%- for f in alts %}
-    {{ fileAlt(f, d.downloadDir, "Source + build (zip)" if f.kind == "source" else "Organiser files (zip), for a real Organiser") }}
+    {{ fileAlt(f, d.downloadDir, "Source + build (zip)" if f.kind == "source" else ("How to play: the race and all twelve mini games (PDF)" if f.kind == "guide" else "Organiser files (zip), for a real Organiser")) }}
     {%- endfor %}
   </ul>
   {%- endif %}

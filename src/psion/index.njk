@@ -48,9 +48,9 @@ description: "Games and utilities for the Psion Organiser II: pack images to dow
         <p class="small">{{ p.data.models | modelsText(models_list) }}{% if p.data.pack %} · {{ p.data.pack }} pack{% endif %} · {% for f in p.data.files %}{% if loop.first %}<time datetime="{{ f.date | dateIso }}">{{ f.date | dateShort }}</time>{% endif %}{% endfor %}</p>
       </div>
       <div class="dl-links">
-        {%- for f in p.data.files | onlyVersion(newest) | mainFirst %}
+        {%- for f in p.data.files | onlyVersion(newest) | mainFirst %}{% if f.kind != "guide" %}
         <a class="chip" href="{{ p.data.downloadDir }}{{ f.file }}" download>{{ "Source" if f.kind == "source" else (".opk" if f.kind == "build" else "Organiser files") }}<span class="chip-size">{{ (p.data.downloadDir + f.file) | fileSize | humanSize }}</span><span class="sr">: {{ p.data.title }}</span></a>
-        {%- endfor %}
+        {%- endif %}{% endfor %}
       </div>
     </li>
     {%- endfor %}
