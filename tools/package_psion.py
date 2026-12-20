@@ -202,8 +202,8 @@ RELEASES = {
         'run': 'PSISS',
         'title': 'PSISS',
         'folder': 'PSISS',
-        'version': '0.13.0',
-        'date': (2026, 12, 17),        # 0.12.0 (16 Dec) stays downloadable
+        'version': '0.13.1',
+        'date': (2026, 12, 20),        # 0.12.0 (16 Dec) and 0.13.0 (17 Dec) stay downloadable
         'opk': 'dist/PSISS.opk',              # committed in the repo
         'build_files': [],
         # the source and what builds it; the tests, their results and the reports stay in the repo

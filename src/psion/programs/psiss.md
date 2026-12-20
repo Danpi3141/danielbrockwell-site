@@ -3,9 +3,9 @@ title: PSISS
 category: utility
 status: working-build
 summary: "When the International Space Station will pass over you, where to look, and whether you will see it."
-updated: 2026-12-17
+updated: 2026-12-20
 pack: 16K
-needs: "15,773 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT. Start with a blank pack."
+needs: "15,789 bytes: one 16K Datapak serves every model. In an emulator, load the pack image into slot B. On a real Organiser, load the Organiser files zip with RPBOOT. Start with a blank pack."
 licence: MIT
 models:
   cm:   { state: limited, free: 3940 }
@@ -15,7 +15,7 @@ models:
   lz64: { state: works, hw: true, free: 3940 }
 limited_note: "On the CM, fetching the orbit over the Comms Link is a separate program, PSGET, on the same pack. Everything else is the same."
 memory_note: "Free memory as the Organiser's FREE reports it, measured in the emulator: enough for a week's visible passes. Each extra pass takes about 20 bytes. If the memory fills up, PSISS shows the passes it has found so far."
-tested_on: "the Jape emulator, on all 29 Organiser ROMs it has. The version before, 0.12.0, has been run on a real LZ64. Its forecasts line up with other space station apps."
+tested_on: "the Jape emulator, on all 29 Organiser ROMs it has. Version 0.12.0 has been run on a real LZ64. Its forecasts line up with other space station apps."
 screenshots:
   - { src: /assets/img/psion/psiss/lz64-pass1.png, alt: "Four-line screen: Wed 21 Jan -4.0 +2d, From 17:39:41 10° W, Top 17:43:03 89° N, Dark 17:45:29 17° E", screen: "A pass over London" }
   - { src: /assets/img/psion/psiss/lz64-menu.png, alt: "Four-line screen: the main menu: Passes, Forecast, Elements, Place, Options, Help", screen: "The main menu" }
@@ -26,6 +26,9 @@ screenshots:
   - { src: /assets/img/psion/psiss/la-pass1p2.png, alt: "Two-line screen: Top 17:43:03, 89° N -4.0", screen: "Two-line: its highest point", lines: 2 }
   - { src: /assets/img/psion/psiss/la-menu.png, alt: "Two-line screen: the main menu: Passes, Forecast, Elements, Place", screen: "Two-line: the main menu", lines: 2 }
 files:
+  - { file: psiss-0.13.1-psion.zip, kind: psion, version: "0.13.1", date: 2026-12-20 }
+  - { file: psiss-0.13.1.opk, kind: build, version: "0.13.1", date: 2026-12-20 }
+  - { file: psiss-0.13.1-source.zip, kind: source, version: "0.13.1", date: 2026-12-20 }
   - { file: psiss-0.13.0-psion.zip, kind: psion, version: "0.13.0", date: 2026-12-17 }
   - { file: psiss-0.13.0.opk, kind: build, version: "0.13.0", date: 2026-12-17 }
   - { file: psiss-0.13.0-source.zip, kind: source, version: "0.13.0", date: 2026-12-17 }
@@ -36,6 +39,7 @@ source: false
 dated_pack: true
 source_without: "its tests and reports"
 changelog:
+  - { date: 2026-12-20, version: "0.13.1", change: "Typing in an orbit before there was one, pressing EXE alone in every box could stop the forecast with an error. Now EXE alone keeps a number only if it makes sense, and otherwise says which numbers are allowed." }
   - { date: 2026-12-17, version: "0.13.0", change: "A blank 16K pack is now enough on every model. Before, loading it from a CM, XP or LA (XP 32K) needed a 32K pack. It is 508 bytes smaller on the pack, and needs 60 bytes less free memory. It finds the same passes, just as quickly." }
   - { date: 2026-12-16, version: "0.12.0", change: "Working build, the first released: run on a real LZ64, and tested in the emulator on all 29 Organiser ROMs." }
 ---
@@ -96,7 +100,7 @@ The station itself can still be early or late. Air drag and engine burns change 
 
 ## Where it has got to
 
-Version 0.13.0 is a working build, and everything planned is in. The version before it, 0.12.0, has run on a real LZ64, and its forecasts line up with other space station apps. Still to do: try it on a real two-line model.
+Version 0.13.1 is a working build, and everything planned is in. Version 0.12.0 has run on a real LZ64, and its forecasts line up with other space station apps. Still to do: try it on a real two-line model.
 
 ## Technical notes
 
@@ -107,5 +111,5 @@ Version 0.13.0 is a working build, and everything planned is in. The version bef
 - The set-up and the search use the same memory, one after the other. The search's code stays on the pack until it is needed, and is then read over the top of the set-up.
 - Each pass found is stored in 20 bytes, and the text of its whole screen is made from them in about 30 ms.
 - A copy of the search on a PC gives exactly the same answers, to the last bit. On the PC, 8,517 passes at random places and dates were compared with a plain search that looks every 20 seconds: none was missed, none was invented, and the largest error in a time was 1.5 seconds.
-- It fits a 16K Datapak, with 611 bytes to spare. Loading from a CM, XP or LA (XP 32K) also puts a list of the files on the pack. The list is deleted at the end, but on a Datapak its 531 bytes stay used, which leaves 80. An LZ or LZ64 keeps the list in `A:` instead.
+- It fits a 16K Datapak, with 595 bytes to spare. Loading from a CM, XP or LA (XP 32K) also puts a list of the files on the pack. The list is deleted at the end, but on a Datapak its 531 bytes stay used, which leaves 64. An LZ or LZ64 keeps the list in `A:` instead.
 - A two-line Organiser's clock cannot hold a year after 1999. PSISS takes the true year from the orbit numbers.
