@@ -230,6 +230,23 @@ RELEASES = {
             'off and start PSISS.',
         ],
     },
+    'starun': {
+        'run': 'STARUN',
+        'title': 'STARUN',
+        'folder': 'STARUN',
+        'version': '0.9.1',
+        'date': (2026, 12, 19),
+        'opk': 'dist/STARUN.opk',             # committed in the repo
+        'build_cmd': 'python tools/build.py --psion',
+        'build_files': [],
+        'skip': ('docs/spec.docx', 'docs/spec.txt', 'docs/board-layouts.pdf', 'docs/starun_reference_v2.zip'),
+        'left_out': 'the specification and its board layouts and reference package (docs/), which README.md mentions',
+        'models': 'LZ and LZ64',
+        'psion_note': [
+            'Which pack: B: or C:, a Datapak or Rampak of 16K or more. In A: the files would take',
+            'about 16,000 bytes of the memory STARUN needs to run (4,400 bytes free).',
+        ],
+    },
 }
 
 MIT = """MIT License
