@@ -9,7 +9,7 @@ For each program in RELEASES it writes two files into src/downloads/psion/<slug>
                                 LICENSE and RELEASE.txt at the top
 
 Release files are never overwritten: if a file is already there with different bytes the script
-stops (a new version gets a new file name). The one exception is --rescrub (below).
+stops (a new version gets a new file name). The exceptions are --rescrub and --drop-skipped (below).
 
 The zip is reproducible: entries are sorted and carry the release date, so running the script
 again gives the same bytes and the same SHA-256.
@@ -22,6 +22,7 @@ when it happened.
     python -I tools/package_psion.py chess      # one
     python -I tools/package_psion.py --list     # show what each zip would hold, write nothing
     python -I tools/package_psion.py --rescrub src/downloads/psion/chess/chess-1.0-source.zip
+    python -I tools/package_psion.py --drop-skipped src/downloads/psion/chess/chess-1.3.0-source.zip
                                   # shorten home-folder paths in a zip already released, in place
 """
 import argparse
@@ -38,6 +39,9 @@ SITE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PSIONII = os.path.join(os.path.expanduser('~'), 'PsionII')
 PROGRAMS = os.path.join(PSIONII, 'Programs')
 TOOLS = os.path.join(PSIONII, 'Tools')
+# Tools folders that stay out of every source zip: the test farm drives the author's own machines
+# (their addresses and account) and is of no use to anyone else.
+TOOLS_SKIP = ('farm/',)
 ALLOW_DIRTY = False             # --allow-dirty: package HEAD past uncommitted changes (they're left out)
 OUT = os.path.join(SITE, 'src', 'downloads', 'psion')
 
@@ -323,7 +327,7 @@ def source_files(rel):
     tools, c2 = committed(TOOLS)
     files = {'Programs/%s/%s' % (rel['folder'], k): v for k, v in prog.items()
              if not k.startswith(tuple(rel.get('skip', ())))}
-    files.update({'Tools/' + k: v for k, v in tools.items()})
+    files.update({'Tools/' + k: v for k, v in tools.items() if not k.startswith(TOOLS_SKIP)})
     for p in rel['build_files']:
         with open(os.path.join(root, p), 'rb') as fh:
             files['Programs/%s/%s' % (rel['folder'], p)] = fh.read()
@@ -549,13 +553,45 @@ def rescrub(path):
                                                        format(len(data), ','), sha256(data)))
 
 
+def drop_tools_skip(path):
+    """Take the TOOLS_SKIP folders out of a source zip already released, in place: the other
+    entries keep their order, dates and contents."""
+    with open(path, 'rb') as fh:
+        old = fh.read()
+    out = io.BytesIO()
+    gone = 0
+    with zipfile.ZipFile(io.BytesIO(old)) as zin, zipfile.ZipFile(out, 'w') as zout:
+        for info in zin.infolist():
+            rest = info.filename.split('/', 1)[1] if '/' in info.filename else ''
+            if rest.startswith(tuple('Tools/' + d for d in TOOLS_SKIP)):
+                gone += 1
+                continue
+            new = zipfile.ZipInfo(info.filename, date_time=info.date_time)
+            new.compress_type = zipfile.ZIP_DEFLATED
+            new.external_attr = info.external_attr
+            zout.writestr(new, zin.read(info), compresslevel=9)
+    if not gone:
+        print('clean    %s' % os.path.basename(path))
+        return
+    data = out.getvalue()
+    with open(path, 'wb') as fh:
+        fh.write(data)
+    print('dropped  %s  %d files  %s bytes  sha256 %s' % (os.path.basename(path), gone,
+                                                       format(len(data), ','), sha256(data)))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('slugs', nargs='*', help='programs to package (default: all)')
     ap.add_argument('--list', action='store_true', help='list each zip\'s contents and write nothing')
     ap.add_argument('--allow-dirty', action='store_true', help='package HEAD even if the repo has uncommitted changes')
     ap.add_argument('--rescrub', nargs='+', metavar='ZIP', help='shorten home-folder paths in released source zips, in place')
+    ap.add_argument('--drop-skipped', nargs='+', metavar='ZIP', help='take Tools/farm (TOOLS_SKIP) out of released source zips, in place')
     a = ap.parse_args()
+    if a.drop_skipped:
+        for p in a.drop_skipped:
+            drop_tools_skip(p)
+        return
     if a.rescrub:
         for p in a.rescrub:
             rescrub(p)
