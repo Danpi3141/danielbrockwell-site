@@ -8,7 +8,7 @@ pack: 16K
 needs: "16,113 bytes: a 16K Datapak or Rampak. In an emulator, load the pack image into slot B of an LZ or LZ64. On a real Organiser, load the Organiser files zip with RPBOOT onto B: or C:, not A:."
 licence: MIT
 animations:
-  - { src: /assets/img/psion/starun/play-lz64.gif, alt: "A first round of STARUN: the menu, the race set-up, the round card drawing Pairs, a game of Pairs played to the end, the three runners' stars, a move card for each runner (yours lands on a Shortcut), the board, then DOWN for the Squares screen and back", caption: "Four-line: LZ and LZ64" }
+  - { src: /assets/img/psion/starun/play-lz64.gif, alt: "A first round of STARUN: the menu, the race set-up, the round card drawing Pairs, then a game of Pairs played from memory, with some wrong guesses, finding the last pair at turn 13; the three runners' stars (two for you), a move card for each runner, the board, then DOWN for the Squares screen and back", caption: "Four-line: LZ and LZ64" }
 models:
   cm:   { state: no }
   xp:   { state: no }
@@ -20,7 +20,7 @@ tested_on: "a real LZ64, and the Jape emulator on all 14 LZ and LZ64 ROMs it has
 screenshots:
   - { src: /assets/img/psion/starun/lz64-menu.png, alt: "Four-line screen: STARUN's menu: Race, Games, Records, Help, Sound: On", screen: "The menu" }
   - { src: /assets/img/psion/starun/lz64-round.png, alt: "Four-line screen: Round 1, Level 2, This round's game: Pairs, EXE: play", screen: "The round's game" }
-  - { src: /assets/img/psion/starun/lz64-g4.png, alt: "Four-line screen: Pairs, turn 6: two rows of cards, some turned over, Found 6 of 8", screen: "Pairs, one of the twelve games" }
+  - { src: /assets/img/psion/starun/lz64-g4.png, alt: "Four-line screen: Pairs, turn 9: two rows of eight cards, some face up and the rest face down, Found 4 of 8", screen: "Pairs, one of the twelve games" }
   - { src: /assets/img/psion/starun/lz64-move-you.png, alt: "Four-line screen: You, three stars won; Die 3, Bonus 2, Moves 5, from square 1 to 6; Shortcut +3 to square 9", screen: "Your move: the die and the bonus" }
   - { src: /assets/img/psion/starun/lz64-board.png, alt: "Four-line screen: the board, squares 1 to 16 along the top row and 17 to 32 along the third, with the squares' symbols, the runners' letters under their squares, R 1 and 1st", screen: "The board" }
   - { src: /assets/img/psion/starun/lz64-over.png, alt: "Four-line screen: You win! Round 7: 1 You 33, 14 stars; 2 Bix 26, 10 stars; 3 Ada 16, 3 stars", screen: "The end of a race" }
