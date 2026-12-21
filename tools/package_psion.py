@@ -241,8 +241,8 @@ RELEASES = {
         'run': 'STARUN',
         'title': 'STARUN',
         'folder': 'STARUN',
-        'version': '0.9.2',
-        'date': (2026, 12, 20),        # 0.9.1 (19 Dec) stays downloadable
+        'version': '0.10.0',
+        'date': (2026, 12, 21),        # 0.9.1 (19 Dec) and 0.9.2 (20 Dec) stay downloadable
         'opk': 'dist/STARUN.opk',             # committed in the repo
         'build_cmd': 'python tools/build.py --psion',
         'build_files': [],
@@ -251,7 +251,7 @@ RELEASES = {
         'models': 'LZ and LZ64',
         'psion_note': [
             'Which pack: B: or C:, a Datapak or Rampak of 16K or more. In A: the files would take',
-            'about 16,000 bytes of the memory STARUN needs to run (4,400 bytes free).',
+            'about 16,000 bytes of the memory STARUN needs to run (4,672 bytes free).',
         ],
     },
 }
