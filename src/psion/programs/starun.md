@@ -28,6 +28,7 @@ files:
   - { file: starun-0.10.0-psion.zip, kind: psion, version: "0.10.0", date: 2026-12-21 }
   - { file: starun-0.10.0.opk, kind: build, version: "0.10.0", date: 2026-12-21 }
   - { file: starun-0.10.0-source.zip, kind: source, version: "0.10.0", date: 2026-12-21 }
+  - { file: starun-0.10.0-guide.pdf, kind: guide, version: "0.10.0", date: 2026-12-21 }
   - { file: starun-0.9.2-psion.zip, kind: psion, version: "0.9.2", date: 2026-12-20 }
   - { file: starun-0.9.2.opk, kind: build, version: "0.9.2", date: 2026-12-20 }
   - { file: starun-0.9.2-source.zip, kind: source, version: "0.9.2", date: 2026-12-20 }
@@ -67,7 +68,7 @@ If there is too little memory, STARUN says how many more bytes it needs. On a CM
 
 ## Manual
 
-The **[how-to-play guide](/downloads/psion/starun/starun-0.9.1-guide.pdf)** (PDF, 17 pages) has everything below in more detail: every square, the rivals' odds, and each of the twelve mini games with its screen, its keys, the stars it gives at each level and a tip. It was written for 0.9.1, so its menu pages show the old menu; the menu now works as described below.
+The **[how-to-play guide](/downloads/psion/starun/starun-0.10.0-guide.pdf)** (PDF, 17 pages) has everything below in more detail: every square, the rivals' odds, and each of the twelve mini games with its screen, its keys, the stars it gives at each level and a tip.
 
 **The menu:** Race, Games, Records, Sound, Help and Quit. <kbd>UP</kbd> and <kbd>DOWN</kbd> move the pointer, a letter jumps to the item starting with it, <kbd>EXE</kbd> picks, and <kbd>ON/CLEAR</kbd> goes back. <kbd>EXE</kbd> on Sound switches it on or off.
 
